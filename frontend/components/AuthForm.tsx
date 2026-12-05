@@ -19,9 +19,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     setBusy(true);
     setError(null);
     try {
-      if (mode === "login") await login(email, password);
-      else await register(email, password, String(f.get("full_name")));
-      router.push("/learn");
+      const user =
+        mode === "login"
+          ? await login(email, password)
+          : await register(email, password, String(f.get("full_name")));
+      router.push(user.role === "trainee" ? "/learn" : "/supervisor");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
       setBusy(false);

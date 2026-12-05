@@ -3,6 +3,24 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
+import type { Role } from "@/lib/types";
+
+const NAV: Record<Role, [string, string][]> = {
+  trainee: [
+    ["/learn", "Learn"],
+    ["/practice", "Practice"],
+    ["/progress", "Progress"],
+  ],
+  supervisor: [
+    ["/supervisor", "Dashboard"],
+    ["/learn", "Courses"],
+  ],
+  admin: [
+    ["/supervisor", "Dashboard"],
+    ["/admin/usage", "LLM usage"],
+    ["/learn", "Courses"],
+  ],
+};
 
 export function Header() {
   const { user, logout } = useAuth();
@@ -14,16 +32,12 @@ export function Header() {
         <Link href="/" className="text-xl font-bold text-teal-800">
           Saathi<span className="text-amber-500">Train</span>
         </Link>
-        {user && (
-          <Link href="/learn" className="text-stone-700 hover:text-teal-800">
-            Learn
-          </Link>
-        )}
-        {user?.role === "trainee" && (
-          <Link href="/practice" className="text-stone-700 hover:text-teal-800">
-            Practice
-          </Link>
-        )}
+        {user &&
+          NAV[user.role].map(([href, label]) => (
+            <Link key={href} href={href} className="text-stone-700 hover:text-teal-800">
+              {label}
+            </Link>
+          ))}
         <div className="ml-auto flex items-center gap-3 text-sm">
           {user ? (
             <>

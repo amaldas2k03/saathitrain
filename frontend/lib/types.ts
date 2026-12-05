@@ -95,3 +95,52 @@ export type SessionDetail = SessionSummary & {
   evaluation: Evaluation | null;
   turns_left: number;
 };
+
+export type Averages = Partial<Record<Criterion, number>>;
+export type TrendPoint = {
+  session_id: number;
+  date: string;
+  persona: string;
+  scores: Record<Criterion, number>;
+  overall: number;
+  flagged: boolean;
+};
+export type CompetencyProfile = {
+  trainee_id: number;
+  full_name: string;
+  averages: Averages;
+  sessions_evaluated: number;
+  trend: TrendPoint[];
+};
+export type TraineeRow = {
+  id: number;
+  full_name: string;
+  email: string;
+  modules_passed: number;
+  sessions_evaluated: number;
+  flagged_sessions: number;
+  averages: Averages;
+  last_active: string | null;
+};
+export type FlaggedSession = {
+  session_id: number;
+  trainee_id: number;
+  trainee_name: string;
+  persona: string;
+  ended_at: string | null;
+  overall: number;
+  missed_cues: number;
+};
+export type SupervisorSessionDetail = SessionDetail & {
+  trainee: { id: number; full_name: string };
+};
+export type UsageRow = {
+  day: string;
+  provider: string;
+  purpose: string;
+  calls: number;
+  failures: number;
+  prompt_tokens: number;
+  completion_tokens: number;
+  avg_latency_ms: number;
+};

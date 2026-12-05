@@ -4,7 +4,7 @@ from fastapi.responses import JSONResponse
 
 from app.config import settings
 from app.errors import DomainError, RateLimited
-from app.routers import admin, auth, courses, roleplay
+from app.routers import admin, auth, courses, roleplay, supervisor
 
 app = FastAPI(title="SaathiTrain API", version="0.1.0")
 app.add_middleware(
@@ -26,7 +26,7 @@ def domain_error(_: Request, exc: DomainError) -> JSONResponse:
     return JSONResponse({"detail": exc.detail}, status_code=exc.status_code, headers=headers)
 
 
-for r in (auth.router, courses.router, roleplay.router, admin.router):
+for r in (auth.router, courses.router, roleplay.router, supervisor.router, admin.router):
     app.include_router(r, prefix="/api/v1")
 
 

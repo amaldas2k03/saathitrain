@@ -137,6 +137,7 @@ class RoleplaySession(Base):
     ended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     persona: Mapped[Persona] = relationship()
+    trainee: Mapped[User] = relationship()
     messages: Mapped[list["Message"]] = relationship(
         order_by="Message.id", cascade="all, delete-orphan"
     )

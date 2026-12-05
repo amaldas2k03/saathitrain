@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Feedback } from "@/components/Feedback";
 import { ErrorBox, Loading } from "@/components/Status";
+import { Transcript } from "@/components/Transcript";
 import { api, ApiError, toApiError, useApi } from "@/lib/api";
 import { useRequireUser } from "@/lib/auth";
 import type { ChatMessage, SessionDetail } from "@/lib/types";
@@ -19,7 +20,7 @@ export function SessionView() {
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState<"send" | "end" | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
-  const bottom = useRef<HTMLDivElement>(null);
+  const bottom = useRef<HTMLLIElement>(null);
 
   const s = local ?? loaded.data;
   const count = s?.messages.length ?? 0;
@@ -99,26 +100,12 @@ export function SessionView() {
         )}
       </div>
 
-      <ol className="card space-y-3" aria-live="polite">
-        {s.messages.map((m) => (
-          <li key={m.id} className={`flex ${m.role === "trainee" ? "justify-end" : ""}`}>
-            <p
-              className={`max-w-[80%] rounded-2xl px-4 py-2 whitespace-pre-wrap ${
-                m.role === "trainee"
-                  ? "rounded-br-sm bg-teal-700 text-white"
-                  : "rounded-bl-sm bg-stone-100 text-stone-900"
-              }`}
-            >
-              <span className="sr-only">{m.role === "trainee" ? "You: " : `${s.persona.name}: `}</span>
-              {m.content}
-            </p>
-          </li>
-        ))}
+      <Transcript messages={s.messages} clientName={s.persona.name}>
         {busy === "send" && (
           <li className="animate-pulse text-sm text-stone-500">{s.persona.name} is typing…</li>
         )}
-        <div ref={bottom} />
-      </ol>
+        <li ref={bottom} aria-hidden />
+      </Transcript>
 
       {error && <ErrorBox error={error} />}
 
