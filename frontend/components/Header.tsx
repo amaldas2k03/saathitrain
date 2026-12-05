@@ -19,6 +19,11 @@ export function Header() {
             Learn
           </Link>
         )}
+        {user?.role === "trainee" && (
+          <Link href="/practice" className="text-stone-700 hover:text-teal-800">
+            Practice
+          </Link>
+        )}
         <div className="ml-auto flex items-center gap-3 text-sm">
           {user ? (
             <>

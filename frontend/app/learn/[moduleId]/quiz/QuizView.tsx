@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ErrorBox, Loading } from "@/components/Status";
-import { api, ApiError, useApi } from "@/lib/api";
+import { api, ApiError, toApiError, useApi } from "@/lib/api";
 import { useRequireUser } from "@/lib/auth";
 import { pick } from "@/lib/l10n";
 import type { AttemptResult, Quiz } from "@/lib/types";
@@ -35,7 +35,7 @@ export function QuizView() {
       setResult(r);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
-      setSubmitError(e instanceof ApiError ? e : new ApiError(0, "Network error"));
+      setSubmitError(toApiError(e));
     } finally {
       setBusy(false);
     }

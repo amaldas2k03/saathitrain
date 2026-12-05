@@ -7,8 +7,11 @@ from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.db import Base, get_db
+from app.llm.factory import get_llm
+from app.llm.mock import MockLLMClient
 from app.main import app
-from app.models import Lesson, Module, QuizQuestion, Role, User
+from app.models import Lesson, Module, Persona, QuizQuestion, Role, User
+from app.personas import PERSONAS
 from app.security import create_token, hash_password
 
 
@@ -27,8 +30,15 @@ def db() -> Iterator[Session]:
 
 
 @pytest.fixture()
-def client(db: Session) -> Iterator[TestClient]:
+def llm() -> MockLLMClient:
+    """Queue responses with llm.responses.append(...) inside a test."""
+    return MockLLMClient()
+
+
+@pytest.fixture()
+def client(db: Session, llm: MockLLMClient) -> Iterator[TestClient]:
     app.dependency_overrides[get_db] = lambda: db
+    app.dependency_overrides[get_llm] = lambda: llm
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
@@ -81,3 +91,11 @@ def module(db: Session) -> Module:
     db.add(m)
     db.commit()
     return m
+
+
+@pytest.fixture()
+def personas(db: Session) -> dict[str, Persona]:
+    rows = [Persona(**p) for p in PERSONAS]
+    db.add_all(rows)
+    db.commit()
+    return {p.slug: p for p in rows}

@@ -40,7 +40,7 @@ export async function api<T>(path: string, { json, ...init }: Init = {}): Promis
   return res.status === 204 ? (undefined as T) : res.json();
 }
 
-const toApiError = (e: unknown) => (e instanceof ApiError ? e : new ApiError(0, "Network error"));
+export const toApiError = (e: unknown) => (e instanceof ApiError ? e : new ApiError(0, "Network error"));
 
 /** Fetch `path` on mount (and when it changes). Pass null to skip. */
 export function useApi<T>(path: string | null) {

@@ -46,3 +46,52 @@ export type AttemptResult = {
   created_at: string;
   results: QuestionResult[];
 };
+
+export type Language = "en" | "hinglish";
+export type Persona = {
+  id: number;
+  slug: string;
+  name: string;
+  age: number;
+  summary: L10n;
+  difficulty: number;
+};
+export type ChatMessage = { id: number; role: "trainee" | "client"; content: string; created_at: string };
+export type Criterion =
+  | "empathy"
+  | "active_listening"
+  | "open_questions"
+  | "risk_screening"
+  | "referral";
+export type CriterionScore = { criterion: Criterion; score: number; evidence: string; tip: string };
+export type CueResult = {
+  cue_id: string;
+  description: string;
+  surfaced_turn: number | null;
+  addressed: boolean;
+  missed: boolean;
+  note: string;
+};
+export type Evaluation = {
+  summary: string;
+  flagged: boolean;
+  overall: number;
+  warnings: string[];
+  risk_cue_results: CueResult[];
+  scores: CriterionScore[];
+  created_at: string;
+};
+export type SessionStatus = "active" | "evaluated" | "eval_failed";
+export type SessionSummary = {
+  id: number;
+  persona: Persona;
+  language: Language;
+  status: SessionStatus;
+  started_at: string;
+  ended_at: string | null;
+};
+export type SessionDetail = SessionSummary & {
+  messages: ChatMessage[];
+  evaluation: Evaluation | null;
+  turns_left: number;
+};

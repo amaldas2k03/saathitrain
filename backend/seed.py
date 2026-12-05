@@ -7,7 +7,8 @@ All people and content here are fictional.
 from sqlalchemy.orm import Session
 
 from app.db import Base, SessionLocal
-from app.models import Lesson, Module, QuizQuestion, Role, User
+from app.models import Lesson, Module, Persona, QuizQuestion, Role, User
+from app.personas import PERSONAS
 from app.security import hash_password
 
 DEMO_PASSWORD = "demo-pass-123"  # synthetic demo accounts only
@@ -139,6 +140,7 @@ def seed(db: Session) -> None:
                 ],
             )
         )
+    db.add_all(Persona(**p) for p in PERSONAS)
     db.commit()
 
 

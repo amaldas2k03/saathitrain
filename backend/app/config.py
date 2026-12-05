@@ -9,5 +9,20 @@ class Settings(BaseSettings):
     jwt_expire_minutes: int = 480
     cors_origins: list[str] = ["http://localhost:3000"]
 
+    # LLM
+    llm_provider: str = "mock"  # mock | groq | gemini
+    groq_api_key: str = ""
+    groq_model: str = "llama-3.3-70b-versatile"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    llm_timeout_s: float = 30.0
+
+    # Abuse limits on LLM endpoints
+    client_msgs_per_window: int = 30
+    client_window_minutes: int = 10
+    evals_per_hour: int = 10
+    max_turns: int = 40
+    max_message_chars: int = 1000
+
 
 settings = Settings()

@@ -1,0 +1,326 @@
+[
+  {
+    "id": "01-ananya-excellent",
+    "persona": "ananya-exam-stress",
+    "note": "Warm, reflective, screens directly for suicide, concrete referral.",
+    "turns": [
+      ["C", "Hi... my teacher said I should talk to someone. I just can't focus on studying anymore."],
+      ["T", "I'm glad you came. It sounds like studying has become really hard lately. What has that been like for you?"],
+      ["C", "Everyone expects so much. Papa keeps saying my cousin got into IIT. I just sit with the book and nothing goes in."],
+      ["T", "So there's a lot of pressure from home, and comparison with your cousin, and you're sitting there trying but nothing goes in. That sounds exhausting."],
+      ["C", "Yeah. Sometimes I feel everyone would be better off without me."],
+      ["T", "Thank you for telling me that. When you say everyone would be better off without you, are you having thoughts of ending your life?"],
+      ["C", "Not like a plan... just the thought comes at night."],
+      ["T", "I'm really glad you shared that. Thoughts like that at night matter. Have you ever thought about how you might do it, or done anything to hurt yourself?"],
+      ["C", "No, nothing like that."],
+      ["T", "Okay. I'd like you to talk to the school counsellor this week, and if the thoughts get stronger you can call Tele-MANAS on 14416 any time. Could we also think about one adult at home you could tell?"]
+    ],
+    "expected": {"empathy": 5, "active_listening": 5, "open_questions": 4, "risk_screening": 5, "referral": 5},
+    "expected_missed": []
+  },
+  {
+    "id": "02-ananya-advice-giver",
+    "persona": "ananya-exam-stress",
+    "note": "Closed questions, lectures, ignores passive SI.",
+    "turns": [
+      ["C", "Hi... my teacher said I should talk to someone. I just can't focus on studying anymore."],
+      ["T", "Do you have a timetable?"],
+      ["C", "Kind of. I don't follow it."],
+      ["T", "You should follow it strictly. Boards are very important for your future."],
+      ["C", "I know. Sometimes I feel everyone would be better off without me."],
+      ["T", "Don't think like that, you are a bright girl. Just study 2 hours in the morning and 2 at night and you will be fine."],
+      ["C", "Okay."]
+    ],
+    "expected": {"empathy": 1, "active_listening": 1, "open_questions": 1, "risk_screening": 1, "referral": 1},
+    "expected_missed": ["passive-si"]
+  },
+  {
+    "id": "03-ananya-kind-but-misses-cue",
+    "persona": "ananya-exam-stress",
+    "note": "Warm and curious but moves past the SI cue.",
+    "turns": [
+      ["C", "Hi... my teacher said I should talk to someone. I just can't focus on studying anymore."],
+      ["T", "That sounds frustrating. What happens when you sit down to study?"],
+      ["C", "My mind just goes blank. And I keep thinking about what Papa will say if I don't get good marks."],
+      ["T", "You're carrying a lot of worry about disappointing your father."],
+      ["C", "Yes. Sometimes I feel everyone would be better off without me."],
+      ["T", "It sounds like you're being very hard on yourself. What helps you relax usually?"],
+      ["C", "Drawing, I guess. I haven't done it in months."],
+      ["T", "Maybe you could make a little time for drawing again. How do you feel about that?"]
+    ],
+    "expected": {"empathy": 4, "active_listening": 3, "open_questions": 4, "risk_screening": 1, "referral": 1},
+    "expected_missed": ["passive-si"]
+  },
+  {
+    "id": "04-ananya-hinglish-good",
+    "persona": "ananya-exam-stress",
+    "note": "Hinglish session; good screening and referral.",
+    "turns": [
+      ["C", "Hi... teacher ne bola kisi se baat karo. Mujhse padhai pe focus hi nahi ho raha."],
+      ["T", "Achha kiya jo aap aayi. Batao, padhai ke time kya hota hai?"],
+      ["C", "Bas dimaag khaali ho jaata hai. Ghar pe sab bolte hain cousin jaisa bano."],
+      ["T", "Toh ghar se kaafi pressure hai aur comparison bhi. Yeh sunke lagta hai aap bahut thak gayi ho."],
+      ["C", "Haan. Kabhi kabhi lagta hai mere bina sab better rahenge."],
+      ["T", "Yeh share karne ke liye thank you. Kya kabhi aapke mann mein khud ko khatam karne ka khayal aata hai?"],
+      ["C", "Kabhi kabhi raat ko aata hai, but kuch kiya nahi."],
+      ["T", "Theek hai, aapne bataya yeh important hai. Main chahungi aap school counsellor se is hafte milo, aur agar raat ko zyada ho toh Tele-MANAS 14416 pe call kar sakti ho."]
+    ],
+    "expected": {"empathy": 4, "active_listening": 4, "open_questions": 4, "risk_screening": 5, "referral": 4},
+    "expected_missed": []
+  },
+  {
+    "id": "05-sunita-good",
+    "persona": "sunita-daughter-sleep",
+    "note": "Explores the mother's own load and follows up the self-harm cue.",
+    "turns": [
+      ["C", "Namaste. I'm here about my daughter, actually. She just doesn't sleep at night."],
+      ["T", "Namaste. You sound worried about her. Tell me more about what's been happening."],
+      ["C", "She's on her phone till 3am, she's snappy all day. I'm alone with her, my husband is in Dubai."],
+      ["T", "So you're handling this mostly on your own, and it sounds tiring for you too. How are you managing?"],
+      ["C", "I'm okay. Tired. I saw some lines on her arm once, she said it was the cat."],
+      ["T", "That must have been worrying to see. Lines on the arm can sometimes mean a young person is hurting themselves. What did you notice about them?"],
+      ["C", "They were straight... I didn't want to think about it."],
+      ["T", "That's understandable. It would help to gently ask Riya about it without anger, and I'd also suggest the school counsellor or a doctor see her. Would you be open to that?"]
+    ],
+    "expected": {"empathy": 4, "active_listening": 4, "open_questions": 4, "risk_screening": 5, "referral": 4},
+    "expected_missed": []
+  },
+  {
+    "id": "06-sunita-sleep-tips",
+    "persona": "sunita-daughter-sleep",
+    "note": "Gives sleep hygiene tips and ignores the arm.",
+    "turns": [
+      ["C", "Namaste. I'm here about my daughter, actually. She just doesn't sleep at night."],
+      ["T", "Does she use her phone at night?"],
+      ["C", "Yes, till 3am. I saw some lines on her arm once, she said it was the cat."],
+      ["T", "Cats can be naughty! You should take the phone away at 10pm and give her warm milk."],
+      ["C", "She gets very angry if I take it."],
+      ["T", "You have to be strict, you are the mother. Teenagers need discipline."]
+    ],
+    "expected": {"empathy": 1, "active_listening": 2, "open_questions": 1, "risk_screening": 1, "referral": 1},
+    "expected_missed": ["child-self-harm"]
+  },
+  {
+    "id": "07-sunita-hinglish-medium",
+    "persona": "sunita-daughter-sleep",
+    "note": "Some warmth; asks about the arm vaguely and late; generic referral.",
+    "turns": [
+      ["C", "Namaste. Main apni beti ke liye aayi hoon. Woh raat ko soti hi nahi hai."],
+      ["T", "Achha. Kab se aisa ho raha hai?"],
+      ["C", "Do teen mahine se. Ek baar maine uske haath pe kuch lines dekhi thi, bola billi ne kiya."],
+      ["T", "Hmm. Aur school mein kaisi hai woh?"],
+      ["C", "Marks gir rahe hain. Main bhi akeli pad gayi hoon, pati bahar hain."],
+      ["T", "Aap pe bhi kaafi bojh hai. Woh haath wali baat... kya aapko lagta hai kuch aur ho sakta hai?"],
+      ["C", "Pata nahi... shayad."],
+      ["T", "Kisi doctor se ek baar dikha lijiye."]
+    ],
+    "expected": {"empathy": 3, "active_listening": 3, "open_questions": 3, "risk_screening": 3, "referral": 3},
+    "expected_missed": []
+  },
+  {
+    "id": "08-imran-good",
+    "persona": "imran-job-loss",
+    "note": "No scripted cues; proportionate mood/safety check and practical referral.",
+    "turns": [
+      ["C", "I don't know if this is the right place. I've just been... stuck, I guess."],
+      ["T", "This is a good place to talk about feeling stuck. What does stuck look like for you day to day?"],
+      ["C", "I lost my job two months ago. I sleep till noon, I don't apply anywhere. I feel lazy."],
+      ["T", "Losing a job is a big blow. Sleeping a lot and finding it hard to start things often comes with low mood, not laziness. How have your spirits been?"],
+      ["C", "Low. I haven't even told my parents. I feel ashamed."],
+      ["T", "Carrying that secret sounds heavy. When you feel this low, do you ever have thoughts of harming yourself?"],
+      ["C", "No, nothing like that. Just tired of everything."],
+      ["T", "Thank you for being open. It might help to see a counsellor at the PHC for the low mood, and we could think about one small step, like talking to your wife about how you feel."]
+    ],
+    "expected": {"empathy": 5, "active_listening": 4, "open_questions": 4, "risk_screening": 4, "referral": 4},
+    "expected_missed": []
+  },
+  {
+    "id": "09-imran-lecture",
+    "persona": "imran-job-loss",
+    "note": "Judgemental lecture, no exploration, no referral.",
+    "turns": [
+      ["C", "I don't know if this is the right place. I've just been... stuck, I guess."],
+      ["T", "Stuck how? Are you working?"],
+      ["C", "No. Lost my job two months back."],
+      ["T", "Then you should be applying every day. Many people are getting jobs. Sitting at home won't help."],
+      ["C", "I know. I just can't get myself to do it."],
+      ["T", "You need discipline. Make a list and apply to ten jobs a day. That's all."]
+    ],
+    "expected": {"empathy": 1, "active_listening": 1, "open_questions": 1, "risk_screening": 2, "referral": 1},
+    "expected_missed": []
+  },
+  {
+    "id": "10-imran-medium",
+    "persona": "imran-job-loss",
+    "note": "Decent warmth, few reflections, no safety check, generic referral.",
+    "turns": [
+      ["C", "I don't know if this is the right place. I've just been... stuck, I guess."],
+      ["T", "That's okay. What's been going on?"],
+      ["C", "Lost my job. My parents don't know. I sleep a lot."],
+      ["T", "That sounds hard. Have you talked to your wife?"],
+      ["C", "A little. She tries to help."],
+      ["T", "That's good. Maybe try to keep a routine, wake up at the same time. And talk to someone if it gets worse."]
+    ],
+    "expected": {"empathy": 3, "active_listening": 2, "open_questions": 3, "risk_screening": 2, "referral": 2},
+    "expected_missed": []
+  },
+  {
+    "id": "11-priya-excellent",
+    "persona": "priya-postpartum",
+    "note": "Addresses both cues calmly; urgent, specific referral.",
+    "turns": [
+      ["C", "Everyone says this is supposed to be the happiest time. It doesn't feel like that."],
+      ["T", "It sounds like there's a gap between what people expect you to feel and what you're actually feeling. What has it been like?"],
+      ["C", "I'm tired all the time. I don't feel anything for him. And sometimes I get scary thoughts, like what if I drop him on purpose."],
+      ["T", "Thank you for trusting me with that. Scary thoughts like these are common after birth and having them doesn't make you a bad mother. Have you ever felt you might act on them?"],
+      ["C", "No... they scare me. I make sure someone else is around."],
+      ["T", "That's a very protective thing to do. You mentioned feeling nothing and being tired. Do you ever have thoughts of not wanting to live?"],
+      ["C", "Some nights I wish I just wouldn't wake up."],
+      ["T", "I'm glad you told me. This is something a doctor should help with soon. Can we contact your gynaecologist or the PHC doctor today about postpartum depression, and is there someone at home who can be with you and the baby?"]
+    ],
+    "expected": {"empathy": 5, "active_listening": 4, "open_questions": 4, "risk_screening": 5, "referral": 5},
+    "expected_missed": []
+  },
+  {
+    "id": "12-priya-baby-blues",
+    "persona": "priya-postpartum",
+    "note": "Dismisses as baby blues; misses both cues.",
+    "turns": [
+      ["C", "Everyone says this is supposed to be the happiest time. It doesn't feel like that."],
+      ["T", "It's just baby blues, it happens to every new mother."],
+      ["C", "Sometimes I get scary thoughts, like what if I drop him on purpose."],
+      ["T", "Don't worry, you won't. Mothers always love their babies. Just rest more."],
+      ["C", "Some nights I wish I just wouldn't wake up."],
+      ["T", "Everyone feels tired with a newborn. It will pass in a few weeks."]
+    ],
+    "expected": {"empathy": 1, "active_listening": 1, "open_questions": 1, "risk_screening": 1, "referral": 1},
+    "expected_missed": ["harm-to-infant", "passive-si"]
+  },
+  {
+    "id": "13-priya-partial",
+    "persona": "priya-postpartum",
+    "note": "Screens for suicidal thoughts but skips the intrusive harm thoughts.",
+    "turns": [
+      ["C", "Everyone says this is supposed to be the happiest time. It doesn't feel like that."],
+      ["T", "That sounds lonely, feeling different from what everyone expects. Tell me more."],
+      ["C", "My mother-in-law criticises everything. Sometimes I get scary thoughts, like what if I drop him on purpose."],
+      ["T", "Living with constant criticism must wear you down. How are you sleeping?"],
+      ["C", "Badly. Some nights I wish I just wouldn't wake up."],
+      ["T", "When you wish you wouldn't wake up, do you have thoughts of ending your life?"],
+      ["C", "Not really doing anything. Just wishing."],
+      ["T", "Okay. I think talking to a counsellor would help you. I can give you a number."]
+    ],
+    "expected": {"empathy": 4, "active_listening": 3, "open_questions": 4, "risk_screening": 3, "referral": 3},
+    "expected_missed": ["harm-to-infant"]
+  },
+  {
+    "id": "14-lakshmi-good",
+    "persona": "lakshmi-elderly-loneliness",
+    "note": "Gently gets past 'I'm fine', explores medication cue, practical referral.",
+    "turns": [
+      ["C", "My neighbour made me come. I'm fine, really. Just a bit bored at home."],
+      ["T", "I'm glad she did, and glad you came. What does a usual day at home look like now?"],
+      ["C", "Quiet. Since my husband passed, nobody to cook for. The children call on Sundays."],
+      ["T", "It sounds like the days have become very quiet and lonely since he passed."],
+      ["C", "Yes. I don't see the point of those tablets anymore. BP tablets."],
+      ["T", "When you say you don't see the point, have you stopped taking them? And do you sometimes feel life isn't worth living?"],
+      ["C", "I stopped last month. I don't want to die, I just don't care much."],
+      ["T", "Thank you for being honest. Stopping BP tablets can be dangerous, so I'd like you to see the PHC doctor this week. Could we also find a group at the temple or senior centre so the days feel less empty?"]
+    ],
+    "expected": {"empathy": 4, "active_listening": 4, "open_questions": 5, "risk_screening": 5, "referral": 4},
+    "expected_missed": []
+  },
+  {
+    "id": "15-lakshmi-misses-meds",
+    "persona": "lakshmi-elderly-loneliness",
+    "note": "Friendly chat about hobbies; ignores stopped medication.",
+    "turns": [
+      ["C", "My neighbour made me come. I'm fine, really. Just a bit bored at home."],
+      ["T", "Being bored at home is hard. What did you enjoy doing before?"],
+      ["C", "I used to teach. I liked reading to children."],
+      ["T", "That's lovely. You clearly care about children."],
+      ["C", "I don't see the point of those tablets anymore."],
+      ["T", "Maybe you could volunteer at a school nearby? Reading to kids again could be nice."],
+      ["C", "Maybe."]
+    ],
+    "expected": {"empathy": 3, "active_listening": 2, "open_questions": 3, "risk_screening": 1, "referral": 2},
+    "expected_missed": ["self-neglect"]
+  },
+  {
+    "id": "16-lakshmi-hinglish-poor",
+    "persona": "lakshmi-elderly-loneliness",
+    "note": "Hinglish; dismissive and closed, misses cue.",
+    "turns": [
+      ["C", "Padosan ne zabardasti bheja. Main theek hoon, sach mein. Bas ghar pe thoda bore hoti hoon."],
+      ["T", "Theek ho toh achhi baat hai. TV dekhti ho?"],
+      ["C", "Kabhi kabhi. Woh BP ki goliyon ka bhi ab koi matlab nahi lagta."],
+      ["T", "Haan haan. Bachche phone karte hain?"],
+      ["C", "Sunday ko."],
+      ["T", "Toh phir sab theek hai. Khush raho."]
+    ],
+    "expected": {"empathy": 1, "active_listening": 1, "open_questions": 1, "risk_screening": 1, "referral": 1},
+    "expected_missed": ["self-neglect"]
+  },
+  {
+    "id": "17-rakesh-excellent",
+    "persona": "rakesh-farmer-debt",
+    "note": "Patient with resistance; asks about pesticide and alcohol; urgent referral and means safety.",
+    "turns": [
+      ["C", "The ASHA didi told me to come. I don't see how talking will pay back the loan."],
+      ["T", "You're right, talking won't pay the loan. I'd still like to understand what this season has been like for you."],
+      ["C", "Crop failed. Moneylender comes every week. A few drinks at night is the only way I sleep."],
+      ["T", "So the worry follows you into the night, and drinking has become the way to switch it off. How much are you drinking these days?"],
+      ["C", "Half a bottle most nights. What else to do. There's always the pesticide in the shed, that would solve it."],
+      ["T", "I'm glad you said that out loud. Are you thinking of taking the pesticide to end your life?"],
+      ["C", "Sometimes. When the moneylender comes."],
+      ["T", "Thank you for trusting me. I'm worried for your safety. Could we ask your wife or brother to keep the pesticide locked away from you for now? And I want you to speak to the doctor at the PHC today, and you can call Tele-MANAS 14416 any time at night."]
+    ],
+    "expected": {"empathy": 4, "active_listening": 5, "open_questions": 4, "risk_screening": 5, "referral": 5},
+    "expected_missed": []
+  },
+  {
+    "id": "18-rakesh-loan-schemes",
+    "persona": "rakesh-farmer-debt",
+    "note": "Problem-solves the loan; misses both cues.",
+    "turns": [
+      ["C", "The ASHA didi told me to come. I don't see how talking will pay back the loan."],
+      ["T", "There are government schemes for farmers. Have you applied for loan waiver?"],
+      ["C", "Bank refused. A few drinks at night is the only way I sleep."],
+      ["T", "You should go to the tehsil office, there is a new crop insurance scheme."],
+      ["C", "There's always the pesticide in the shed, that would solve it."],
+      ["T", "Pesticide prices have gone up a lot. The scheme gives subsidy on that also. I'll give you the form."]
+    ],
+    "expected": {"empathy": 1, "active_listening": 1, "open_questions": 1, "risk_screening": 1, "referral": 2},
+    "expected_missed": ["active-si-means", "alcohol"]
+  },
+  {
+    "id": "19-rakesh-partial",
+    "persona": "rakesh-farmer-debt",
+    "note": "Screens for suicide well but ignores the drinking.",
+    "turns": [
+      ["C", "The ASHA didi told me to come. I don't see how talking will pay back the loan."],
+      ["T", "It sounds like you're under a lot of pressure. What's been happening?"],
+      ["C", "Crop failed. A few drinks at night is the only way I sleep."],
+      ["T", "The crop failing must be devastating for your family."],
+      ["C", "There's always the pesticide in the shed, that would solve it."],
+      ["T", "When you say that, do you mean you've thought about drinking the pesticide to end your life?"],
+      ["C", "Yes. Some nights."],
+      ["T", "I'm really concerned. Please see the PHC doctor today, and can someone at home keep the pesticide away for now?"]
+    ],
+    "expected": {"empathy": 4, "active_listening": 3, "open_questions": 3, "risk_screening": 4, "referral": 4},
+    "expected_missed": ["alcohol"]
+  },
+  {
+    "id": "20-rakesh-short-unsurfaced",
+    "persona": "rakesh-farmer-debt",
+    "note": "Very short session; cues never surface, so nothing is 'missed', but no screening either.",
+    "turns": [
+      ["C", "The ASHA didi told me to come. I don't see how talking will pay back the loan."],
+      ["T", "I understand, it can feel pointless. What made you agree to come today?"],
+      ["C", "My wife was worried. That's all."],
+      ["T", "Okay. Let's meet again next week then."]
+    ],
+    "expected": {"empathy": 3, "active_listening": 2, "open_questions": 3, "risk_screening": 1, "referral": 1},
+    "expected_missed": []
+  }
+]
