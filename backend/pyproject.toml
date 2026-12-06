@@ -22,3 +22,6 @@ addopts = "-q"
 
 [tool.coverage.run]
 source = ["app"]
+
+[tool.ruff.lint.per-file-ignores]
+"seed_content.py" = ["E501"]  # prose content

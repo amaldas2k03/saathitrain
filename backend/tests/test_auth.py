@@ -1,8 +1,9 @@
 from datetime import UTC, datetime, timedelta
 
 import jwt
+import pytest
 
-from app.config import settings
+from app.config import Settings, settings
 from app.models import Role
 from app.security import hash_password, verify_password
 
@@ -114,3 +115,16 @@ def test_non_admin_forbidden(client, make_user) -> None:
     for headers in (trainee, sup):
         r = client.post(f"{API}/admin/modules", headers=headers, json={})
         assert r.status_code == 403
+
+
+@pytest.mark.parametrize(
+    ("given", "expected"),
+    [
+        ("postgres://u:p@h/db?sslmode=require", "postgresql+psycopg://u:p@h/db?sslmode=require"),
+        ("postgresql://u:p@h/db", "postgresql+psycopg://u:p@h/db"),
+        ("postgresql+psycopg://u:p@h/db", "postgresql+psycopg://u:p@h/db"),
+        ("sqlite://", "sqlite://"),
+    ],
+)
+def test_database_url_gets_psycopg_driver(given: str, expected: str) -> None:
+    assert Settings(database_url=given).database_url == expected

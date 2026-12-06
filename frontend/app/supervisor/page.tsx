@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useState } from "react";
 import { ErrorBox, Loading } from "@/components/Status";
@@ -15,6 +16,9 @@ export default function SupervisorDashboard() {
   const cohort = useApi<TraineeRow[]>(user ? "/supervisor/trainees" : null);
   const flagged = useApi<FlaggedSession[]>(user ? "/supervisor/flagged-sessions" : null);
   const [sort, setSort] = useState<SortKey>("full_name");
+  const t = useTranslations();
+  const format = useFormatter();
+  const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
 
   const error = cohort.error ?? flagged.error;
   if (error) return <ErrorBox error={error} onRetry={cohort.reload} />;
@@ -45,26 +49,23 @@ export default function SupervisorDashboard() {
   return (
     <div className="space-y-10">
       <section className="space-y-3">
-        <h1 className="text-3xl font-bold">Cohort</h1>
-        <p className="text-stone-600">
-          Average rubric score per competency (1–5). Click a column to sort; competencies sort
-          weakest first.
-        </p>
+        <h1 className="text-3xl font-bold">{t("supervisor.cohort")}</h1>
+        <p className="text-stone-600">{t("supervisor.cohortIntro")}</p>
         <div className="card overflow-x-auto p-0">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-stone-200 bg-stone-50 text-stone-600">
               <tr>
-                {header("full_name", "Trainee")}
+                {header("full_name", t("supervisor.trainee"))}
                 <th scope="col" className="px-3 py-2 font-medium">
-                  Modules
+                  {t("supervisor.modules")}
                 </th>
-                {header("sessions_evaluated", "Sessions")}
-                {header("flagged_sessions", "Flagged")}
+                {header("sessions_evaluated", t("supervisor.sessions"))}
+                {header("flagged_sessions", t("supervisor.flagged"))}
                 {CRITERIA.map((c) => (
-                  <th key={c.key} scope="col" className="px-3 py-2 font-medium">
-                    <button className="hover:underline" onClick={() => setSort(c.key)}>
-                      {c.label}
-                      {sort === c.key && " ▴"}
+                  <th key={c} scope="col" className="px-3 py-2 font-medium">
+                    <button className="hover:underline" onClick={() => setSort(c)}>
+                      {t(`rubric.${c}`)}
+                      {sort === c && " ▴"}
                     </button>
                   </th>
                 ))}
@@ -79,8 +80,8 @@ export default function SupervisorDashboard() {
                     </Link>
                     <div className="text-xs font-normal text-stone-500">
                       {r.last_active
-                        ? `Active ${new Date(r.last_active).toLocaleDateString()}`
-                        : "No sessions yet"}
+                        ? t("supervisor.active", { date: date(r.last_active) })
+                        : t("supervisor.noSessionsYet")}
                     </div>
                   </th>
                   <td className="px-3 py-2">{r.modules_passed}</td>
@@ -95,26 +96,23 @@ export default function SupervisorDashboard() {
                     )}
                   </td>
                   {CRITERIA.map((c) => (
-                    <td key={c.key} className="px-3 py-2">
-                      <ScoreCell value={r.averages[c.key]} />
+                    <td key={c} className="px-3 py-2">
+                      <ScoreCell value={r.averages[c]} />
                     </td>
                   ))}
                 </tr>
               ))}
             </tbody>
           </table>
-          {rows.length === 0 && <p className="p-5 text-stone-500">No trainees assigned yet.</p>}
+          {rows.length === 0 && <p className="p-5 text-stone-500">{t("supervisor.noTrainees")}</p>}
         </div>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Flagged sessions</h2>
-        <p className="text-stone-600">
-          A session is flagged when a scripted risk cue was missed or risk screening scored 2 or
-          lower.
-        </p>
+        <h2 className="text-xl font-semibold">{t("supervisor.flaggedTitle")}</h2>
+        <p className="text-stone-600">{t("supervisor.flaggedIntro")}</p>
         {flagged.data.length === 0 ? (
-          <p className="card text-stone-500">No flagged sessions.</p>
+          <p className="card text-stone-500">{t("supervisor.noFlagged")}</p>
         ) : (
           <ul className="card divide-y divide-stone-100 p-0">
             {flagged.data.map((f) => (
@@ -125,15 +123,15 @@ export default function SupervisorDashboard() {
                 >
                   <span>
                     <span className="font-medium">{f.trainee_name}</span>
-                    <span className="text-stone-600"> with {f.persona}</span>
+                    <span className="text-stone-600">{t("supervisor.with", { persona: f.persona })}</span>
                     <span className="ml-2 text-sm text-stone-500">
-                      {f.ended_at && new Date(f.ended_at).toLocaleDateString()}
+                      {f.ended_at && date(f.ended_at)}
                     </span>
                   </span>
                   <span className="flex items-center gap-3 text-sm">
                     {f.missed_cues > 0 && (
                       <span className="font-medium text-red-700">
-                        {f.missed_cues} missed risk cue{f.missed_cues > 1 ? "s" : ""}
+                        {t("supervisor.missedCues", { count: f.missed_cues })}
                       </span>
                     )}
                     <span className="font-semibold">{f.overall.toFixed(1)} / 5</span>

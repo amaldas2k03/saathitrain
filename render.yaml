@@ -1,0 +1,26 @@
+# Render Blueprint for the API (free plan). Frontend deploys to Vercel; see docs/deploy.md.
+services:
+  - type: web
+    name: saathitrain-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # Free plan has no pre-deploy hook, so migrations run on start (idempotent).
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL # Neon/Supabase connection string (postgres:// is fine)
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS # JSON list, e.g. ["https://saathitrain.vercel.app"]
+        sync: false
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b

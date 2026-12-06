@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { linePoints, polarPoint, toSvgPoints } from "@/lib/charts";
 import { CRITERIA } from "@/lib/rubric";
@@ -8,13 +9,16 @@ import type { Averages, Criterion, TrendPoint } from "@/lib/types";
 const R = 110;
 
 export function CompetencyRadar({ averages }: { averages: Averages }) {
+  const t = useTranslations();
   const n = CRITERIA.length;
-  const values = CRITERIA.map((c) => averages[c.key] ?? 0);
-  const summary = CRITERIA.map((c) => `${c.label} ${averages[c.key] ?? "no data"}`).join(", ");
+  const values = CRITERIA.map((c) => averages[c] ?? 0);
+  const summary = CRITERIA.map(
+    (c) => `${t(`rubric.${c}`)} ${averages[c] ?? t("common.noData")}`,
+  ).join(", ");
 
   return (
     <figure className="mx-auto w-full max-w-sm">
-      <svg viewBox="-230 -150 460 300" role="img" aria-label={`Competency radar: ${summary}`}>
+      <svg viewBox="-230 -150 460 300" role="img" aria-label={t("charts.radarLabel", { summary })}>
         {[1, 2, 3, 4, 5].map((ring) => (
           <polygon
             key={ring}
@@ -26,7 +30,7 @@ export function CompetencyRadar({ averages }: { averages: Averages }) {
           const [x, y] = polarPoint(i, n, 5, 5, R);
           const [lx, ly] = polarPoint(i, n, 5.9, 5, R);
           return (
-            <g key={c.key}>
+            <g key={c}>
               <line x1={0} y1={0} x2={x} y2={y} className="stroke-stone-200" />
               <text
                 x={lx}
@@ -35,7 +39,7 @@ export function CompetencyRadar({ averages }: { averages: Averages }) {
                 dominantBaseline="middle"
                 className="fill-stone-600 text-[12px]"
               >
-                {c.label}
+                {t(`rubric.${c}`)}
               </text>
             </g>
           );
@@ -64,8 +68,10 @@ export function TrendChart({
   trend: TrendPoint[];
   onSelect?: (sessionId: number) => void;
 }) {
+  const t = useTranslations();
+  const format = useFormatter();
   const [metric, setMetric] = useState<"overall" | Criterion>("overall");
-  if (trend.length === 0) return <p className="text-stone-500">No evaluated sessions yet.</p>;
+  if (trend.length === 0) return <p className="text-stone-500">{t("charts.noSessions")}</p>;
 
   const values = trend.map((t) => (metric === "overall" ? t.overall : t.scores[metric]));
   const pts = linePoints(values, W, H);
@@ -73,16 +79,16 @@ export function TrendChart({
   return (
     <figure className="space-y-2">
       <label className="flex items-center gap-2 text-sm">
-        Show
+        {t("charts.show")}
         <select
           className="input w-auto py-1"
           value={metric}
           onChange={(e) => setMetric(e.target.value as typeof metric)}
         >
-          <option value="overall">Overall</option>
+          <option value="overall">{t("rubric.overall")}</option>
           {CRITERIA.map((c) => (
-            <option key={c.key} value={c.key}>
-              {c.label}
+            <option key={c} value={c}>
+              {t(`rubric.${c}`)}
             </option>
           ))}
         </select>
@@ -91,7 +97,7 @@ export function TrendChart({
         viewBox={`-36 -12 ${W + 56} ${H + 44}`}
         className="w-full"
         role="img"
-        aria-label={`Score trend over ${trend.length} sessions: ${values.join(", ")}`}
+        aria-label={t("charts.trendLabel", { count: trend.length, values: values.join(", ") })}
       >
         {[1, 2, 3, 4, 5].map((v) => {
           const y = H - ((v - 1) / 4) * H;
@@ -106,17 +112,17 @@ export function TrendChart({
         })}
         <polyline points={pts.map((p) => p.join(",")).join(" ")} className="fill-none stroke-teal-700" strokeWidth={2.5} />
         {pts.map(([x, y], i) => {
-          const t = trend[i];
+          const p = trend[i];
           return (
             <g
-              key={t.session_id}
-              onClick={onSelect && (() => onSelect(t.session_id))}
+              key={p.session_id}
+              onClick={onSelect && (() => onSelect(p.session_id))}
               className={onSelect ? "cursor-pointer" : undefined}
             >
               <title>
-                {`${new Date(t.date).toLocaleDateString()} · ${t.persona} · ${values[i]}${t.flagged ? " · flagged" : ""}`}
+                {`${format.dateTime(new Date(p.date), { dateStyle: "medium" })} · ${p.persona} · ${values[i]}${p.flagged ? ` · ${t("charts.flagged")}` : ""}`}
               </title>
-              <circle cx={x} cy={y} r={t.flagged ? 7 : 5} className={t.flagged ? "fill-red-500" : "fill-teal-700"} />
+              <circle cx={x} cy={y} r={p.flagged ? 7 : 5} className={p.flagged ? "fill-red-500" : "fill-teal-700"} />
               <text x={x} y={H + 22} textAnchor="middle" className="fill-stone-500 text-[11px]">
                 {i + 1}
               </text>
@@ -125,7 +131,7 @@ export function TrendChart({
         })}
       </svg>
       <figcaption className="text-xs text-stone-500">
-        Sessions in order (1 = oldest). Red points are flagged sessions.
+        {t("charts.caption")}
       </figcaption>
     </figure>
   );

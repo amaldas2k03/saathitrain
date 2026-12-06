@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -8,6 +9,7 @@ import { useAuth } from "@/lib/auth";
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const { login, register } = useAuth();
   const router = useRouter();
+  const t = useTranslations("auth");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -25,7 +27,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           : await register(email, password, String(f.get("full_name")));
       router.push(user.role === "trainee" ? "/learn" : "/supervisor");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      setError(err instanceof Error ? err.message : t("genericError"));
       setBusy(false);
     }
   }
@@ -33,20 +35,20 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const isLogin = mode === "login";
   return (
     <div className="mx-auto max-w-sm">
-      <h1 className="mb-6 text-3xl font-bold">{isLogin ? "Welcome back" : "Join as a trainee"}</h1>
+      <h1 className="mb-6 text-3xl font-bold">{isLogin ? t("welcomeBack") : t("join")}</h1>
       <form onSubmit={onSubmit} className="card space-y-4">
         {!isLogin && (
           <label className="block space-y-1">
-            <span className="text-sm font-medium">Full name</span>
+            <span className="text-sm font-medium">{t("fullName")}</span>
             <input name="full_name" required maxLength={120} className="input" />
           </label>
         )}
         <label className="block space-y-1">
-          <span className="text-sm font-medium">Email</span>
+          <span className="text-sm font-medium">{t("email")}</span>
           <input name="email" type="email" required autoComplete="email" className="input" />
         </label>
         <label className="block space-y-1">
-          <span className="text-sm font-medium">Password</span>
+          <span className="text-sm font-medium">{t("password")}</span>
           <input
             name="password"
             type="password"
@@ -62,13 +64,13 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           </p>
         )}
         <button className="btn-primary w-full" disabled={busy}>
-          {busy ? "Please wait…" : isLogin ? "Log in" : "Create account"}
+          {busy ? t("wait") : isLogin ? t("logIn") : t("createAccount")}
         </button>
       </form>
       <p className="mt-4 text-center text-sm text-stone-600">
-        {isLogin ? "New here? " : "Already have an account? "}
+        {isLogin ? t("newHere") : t("haveAccount")}{" "}
         <Link href={isLogin ? "/register" : "/login"} className="text-teal-700 underline">
-          {isLogin ? "Create an account" : "Log in"}
+          {isLogin ? t("createLink") : t("logInLink")}
         </Link>
       </p>
     </div>

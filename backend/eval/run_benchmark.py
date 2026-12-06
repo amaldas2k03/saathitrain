@@ -65,9 +65,11 @@ def main() -> None:
         for c in Criterion:
             exp[c].append(case["expected"][c])
             got[c].append(scores[c])
-        exp_missed |= {(case["id"], cue) for cue in case["expected_missed"]}
-        got_missed |= {(case["id"], c["cue_id"]) for c in fb.cue_results if c["missed"]}
-        rows.append((case["id"], case["expected"], scores))
+        case_exp = set(case["expected_missed"])
+        case_got = {c["cue_id"] for c in fb.cue_results if c["missed"]}
+        exp_missed |= {(case["id"], cue) for cue in case_exp}
+        got_missed |= {(case["id"], cue) for cue in case_got}
+        rows.append((case["id"], case["expected"], scores, case_exp, case_got))
         print(
             f"{case['id']}: expected {list(case['expected'].values())} got {list(scores.values())}"
         )
@@ -108,12 +110,13 @@ def render(provider, model, rows, exp, got, exp_missed, got_missed, failures) ->
         "",
         "<details><summary>Per-transcript scores (expected → LLM)</summary>",
         "",
-        "| Transcript | " + " | ".join(c.value for c in Criterion) + " |",
-        "|---|" + "---|" * len(Criterion),
+        "| Transcript | " + " | ".join(c.value for c in Criterion) + " | missed cues |",
+        "|---|" + "---|" * (len(Criterion) + 1),
     ]
-    for case_id, e, g in rows:
+    for case_id, e, g, ce, cg in rows:
         cells = " | ".join(f"{e[c]}→{g[c]}" for c in Criterion)
-        lines.append(f"| {case_id} | {cells} |")
+        cues = f"{', '.join(sorted(ce)) or '–'} → {', '.join(sorted(cg)) or '–'}"
+        lines.append(f"| {case_id} | {cells} | {cues}{' ⚠' if ce != cg else ''} |")
     lines += ["", "</details>", ""]
     return "\n".join(lines)
 

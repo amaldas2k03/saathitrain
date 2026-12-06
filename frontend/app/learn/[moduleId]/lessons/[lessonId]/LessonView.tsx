@@ -1,17 +1,20 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import Markdown from "react-markdown";
 import { ErrorBox, Loading } from "@/components/Status";
 import { useApi } from "@/lib/api";
 import { useRequireUser } from "@/lib/auth";
-import { pick } from "@/lib/l10n";
+import { usePick } from "@/lib/i18n";
 import type { Lesson, ModuleDetail } from "@/lib/types";
 
 export function LessonView() {
   const { moduleId, lessonId } = useParams<{ moduleId: string; lessonId: string }>();
   const user = useRequireUser();
+  const t = useTranslations("learn");
+  const pick = usePick();
   const lesson = useApi<Lesson>(user ? `/lessons/${lessonId}` : null);
   const mod = useApi<ModuleDetail>(user ? `/modules/${moduleId}` : null);
 
@@ -31,7 +34,7 @@ export function LessonView() {
         ← {pick(mod.data.title)}
       </Link>
       <p className="text-sm text-stone-500">
-        Lesson {idx + 1} of {lessons.length}
+        {t("lessonOf", { n: idx + 1, total: lessons.length })}
       </p>
       <article className="lesson card px-6 py-8 sm:px-10">
         <Markdown>{pick(lesson.data.body_md)}</Markdown>
@@ -50,7 +53,7 @@ export function LessonView() {
           </Link>
         ) : (
           <Link href={`${base}/quiz`} className="btn-primary">
-            Take the quiz →
+            {t("takeQuizNext")}
           </Link>
         )}
       </nav>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Suspense } from "react";
@@ -21,6 +22,7 @@ function TraineeView() {
   const { traineeId } = useParams<{ traineeId: string }>();
   const user = useRequireUser(["supervisor", "admin"]);
   const router = useRouter();
+  const t = useTranslations("supervisor");
   const { data, error, reload } = useApi<CompetencyProfile>(
     user ? `/supervisor/trainees/${traineeId}/competencies` : null,
   );
@@ -32,7 +34,7 @@ function TraineeView() {
   return (
     <div className="space-y-6">
       <Link href="/supervisor" className="text-sm text-teal-700 hover:underline">
-        ← Cohort
+        {t("backToCohort")}
       </Link>
       <h1 className="text-3xl font-bold">{data.full_name}</h1>
       <ProfileView profile={data} sessionHref={href} onSelectSession={(id) => router.push(href(id))} />

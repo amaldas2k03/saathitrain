@@ -1,10 +1,13 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { ChatMessage } from "@/lib/types";
 
 export function Transcript({
   messages,
   clientName,
-  traineeLabel = "You",
+  traineeLabel,
   children,
 }: {
   messages: ChatMessage[];
@@ -12,6 +15,7 @@ export function Transcript({
   traineeLabel?: string;
   children?: ReactNode;
 }) {
+  const t = useTranslations("session");
   return (
     <ol className="card space-y-3" aria-live="polite">
       {messages.map((m) => (
@@ -23,7 +27,9 @@ export function Transcript({
                 : "rounded-bl-sm bg-stone-100 text-stone-900"
             }`}
           >
-            <span className="sr-only">{m.role === "trainee" ? traineeLabel : clientName}: </span>
+            <span className="sr-only">
+              {m.role === "trainee" ? (traineeLabel ?? t("you")) : clientName}:{" "}
+            </span>
             {m.content}
           </p>
         </li>

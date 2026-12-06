@@ -1,17 +1,20 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ErrorBox, Loading } from "@/components/Status";
 import { api, ApiError, toApiError, useApi } from "@/lib/api";
 import { useRequireUser } from "@/lib/auth";
-import { pick } from "@/lib/l10n";
+import { usePick } from "@/lib/i18n";
 import type { AttemptResult, Quiz } from "@/lib/types";
 
 export function QuizView() {
   const { moduleId } = useParams<{ moduleId: string }>();
   const user = useRequireUser();
+  const t = useTranslations("quiz");
+  const pick = usePick();
   const { data: quiz, error, reload } = useApi<Quiz>(user ? `/modules/${moduleId}/quiz` : null);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [result, setResult] = useState<AttemptResult | null>(null);
@@ -49,9 +52,9 @@ export function QuizView() {
   return (
     <div className="space-y-6">
       <Link href={`/learn/${moduleId}`} className="text-sm text-teal-700 hover:underline">
-        ← Back to module
+        {t("back")}
       </Link>
-      <h1 className="text-3xl font-bold">Module quiz</h1>
+      <h1 className="text-3xl font-bold">{t("title")}</h1>
 
       {result && (
         <div
@@ -59,18 +62,18 @@ export function QuizView() {
           className={`card ${result.passed ? "border-teal-300 bg-teal-50" : "border-amber-300 bg-amber-50"}`}
         >
           <p className="text-2xl font-bold">
-            {result.passed ? "Passed" : "Not yet"}: {result.score_pct}%
+            {t(result.passed ? "passed" : "notYet", { score: result.score_pct })}
           </p>
           <p className="text-stone-700">
-            Pass mark is {quiz.pass_threshold}%.{" "}
-            {result.passed ? "Well done!" : "Review the explanations below and try again."}
+            {t("passMark", { threshold: quiz.pass_threshold })}{" "}
+            {result.passed ? t("wellDone") : t("review")}
           </p>
           <div className="mt-3 flex gap-3">
             <button className="btn-ghost" onClick={retry}>
-              Try again
+              {t("tryAgain")}
             </button>
             <Link href="/learn" className="btn-primary">
-              Back to modules
+              {t("backToModules")}
             </Link>
           </div>
         </div>
@@ -117,7 +120,7 @@ export function QuizView() {
               </fieldset>
               {r && (
                 <p className={`mt-3 text-sm ${r.correct ? "text-teal-800" : "text-red-800"}`}>
-                  {r.correct ? "✓ Correct. " : r.chosen === null ? "Not answered. " : "✗ "}
+                  {r.correct ? `${t("correct")} ` : r.chosen === null ? `${t("notAnswered")} ` : "✗ "}
                   {pick(r.explanation)}
                 </p>
               )}
@@ -129,10 +132,10 @@ export function QuizView() {
       {!result && (
         <div className="flex items-center gap-4">
           <button className="btn-primary" onClick={submit} disabled={busy || answered === 0}>
-            {busy ? "Submitting…" : "Submit answers"}
+            {busy ? t("submitting") : t("submit")}
           </button>
           <span className="text-sm text-stone-500">
-            {answered} of {quiz.questions.length} answered
+            {t("answered", { answered, total: quiz.questions.length })}
           </span>
         </div>
       )}

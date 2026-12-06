@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Mukta } from "next/font/google";
-import { Header } from "@/components/Header";
+import { Footer, Header } from "@/components/Header";
+import { ServiceWorker } from "@/components/ServiceWorker";
 import { AuthProvider } from "@/lib/auth";
+import { I18nProvider } from "@/lib/i18n";
 import "./globals.css";
 
 // Mukta covers both Latin and Devanagari, so English and Hindi share one typeface.
@@ -16,17 +18,20 @@ export const metadata: Metadata = {
   description: "Training and practice for community mental-health workers (demo).",
 };
 
+export const viewport: Viewport = { themeColor: "#0f766e" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${mukta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans text-[17px]">
-        <AuthProvider>
-          <Header />
-          <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">{children}</main>
-          <footer className="px-4 py-6 text-center text-sm text-stone-500">
-            Training simulator only. Not a clinical tool. All data is synthetic.
-          </footer>
-        </AuthProvider>
+        <I18nProvider>
+          <AuthProvider>
+            <Header />
+            <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">{children}</main>
+            <Footer />
+            <ServiceWorker />
+          </AuthProvider>
+        </I18nProvider>
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ErrorBox, Loading } from "@/components/Status";
 import { useApi } from "@/lib/api";
 import { useRequireUser } from "@/lib/auth";
@@ -7,6 +8,7 @@ import type { UsageRow } from "@/lib/types";
 
 export default function UsagePage() {
   const user = useRequireUser(["admin"]);
+  const t = useTranslations("usage");
   const { data, error, reload } = useApi<UsageRow[]>(user ? "/admin/llm-usage?days=30" : null);
 
   if (error) return <ErrorBox error={error} onRetry={reload} />;
@@ -18,14 +20,14 @@ export default function UsagePage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">LLM usage (last 30 days)</h1>
+      <h1 className="text-3xl font-bold">{t("title")}</h1>
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {(
           [
-            ["Calls", total("calls")],
-            ["Failures", total("failures")],
-            ["Prompt tokens", total("prompt_tokens")],
-            ["Completion tokens", total("completion_tokens")],
+            [t("calls"), total("calls")],
+            [t("failures"), total("failures")],
+            [t("promptTokens"), total("prompt_tokens")],
+            [t("completionTokens"), total("completion_tokens")],
           ] as const
         ).map(([label, value]) => (
           <div key={label} className="card">
@@ -38,10 +40,21 @@ export default function UsagePage() {
         <table className="w-full text-left text-sm">
           <thead className="border-b border-stone-200 bg-stone-50 text-stone-600">
             <tr>
-              {["Day", "Provider", "Purpose", "Calls", "Failures", "Prompt", "Completion", "Avg latency"].map(
+              {(
+                [
+                  "day",
+                  "provider",
+                  "purpose",
+                  "calls",
+                  "failures",
+                  "prompt",
+                  "completion",
+                  "latency",
+                ] as const
+              ).map(
                 (h) => (
                   <th key={h} scope="col" className="px-3 py-2 font-medium">
-                    {h}
+                    {t(h)}
                   </th>
                 ),
               )}
@@ -62,7 +75,7 @@ export default function UsagePage() {
             ))}
           </tbody>
         </table>
-        {data.length === 0 && <p className="p-5 text-stone-500">No LLM calls yet.</p>}
+        {data.length === 0 && <p className="p-5 text-stone-500">{t("none")}</p>}
       </div>
     </div>
   );

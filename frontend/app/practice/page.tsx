@@ -1,24 +1,21 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ErrorBox, Loading } from "@/components/Status";
 import { api, ApiError, toApiError, useApi } from "@/lib/api";
 import { useRequireUser } from "@/lib/auth";
-import { pick } from "@/lib/l10n";
-import { DIFFICULTY } from "@/lib/rubric";
+import { usePick } from "@/lib/i18n";
 import type { Language, Persona, SessionDetail, SessionSummary } from "@/lib/types";
-
-const STATUS: Record<SessionSummary["status"], string> = {
-  active: "In progress",
-  evaluated: "Feedback ready",
-  eval_failed: "Feedback pending",
-};
 
 export default function PracticePage() {
   const user = useRequireUser(["trainee"]);
   const router = useRouter();
+  const t = useTranslations();
+  const format = useFormatter();
+  const pick = usePick();
   const personas = useApi<Persona[]>(user ? "/personas" : null);
   const sessions = useApi<SessionSummary[]>(user ? "/roleplay/sessions" : null);
   const [language, setLanguage] = useState<Language>("en");
@@ -49,20 +46,18 @@ export default function PracticePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold">Practice a conversation</h1>
-            <p className="text-stone-600">
-              Pick a client. They are AI role-play characters. Nothing here is a real person.
-            </p>
+            <h1 className="text-3xl font-bold">{t("practice.title")}</h1>
+            <p className="text-stone-600">{t("practice.intro")}</p>
           </div>
           <label className="flex items-center gap-2 text-sm">
-            Client speaks
+            {t("practice.clientSpeaks")}
             <select
               className="input w-auto py-1"
               value={language}
               onChange={(e) => setLanguage(e.target.value as Language)}
             >
-              <option value="en">English</option>
-              <option value="hinglish">Hinglish</option>
+              <option value="en">{t("languages.en")}</option>
+              <option value="hinglish">{t("languages.hinglish")}</option>
             </select>
           </label>
         </div>
@@ -75,7 +70,7 @@ export default function PracticePage() {
                   {p.name}, {p.age}
                 </h2>
                 <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs text-stone-700">
-                  {DIFFICULTY[p.difficulty]}
+                  {t(`difficulty.${p.difficulty as 1 | 2 | 3}`)}
                 </span>
               </div>
               <p className="flex-1 text-stone-600">{pick(p.summary)}</p>
@@ -84,7 +79,7 @@ export default function PracticePage() {
                 disabled={starting !== null}
                 onClick={() => start(p.id)}
               >
-                {starting === p.id ? "Starting…" : "Start session"}
+                {starting === p.id ? t("practice.starting") : t("practice.start")}
               </button>
             </li>
           ))}
@@ -93,7 +88,7 @@ export default function PracticePage() {
 
       {sessions.data.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold">Your sessions</h2>
+          <h2 className="text-xl font-semibold">{t("practice.yourSessions")}</h2>
           <ul className="card divide-y divide-stone-100 p-0">
             {sessions.data.map((s) => (
               <li key={s.id}>
@@ -104,10 +99,15 @@ export default function PracticePage() {
                   <span>
                     <span className="font-medium">{s.persona.name}</span>
                     <span className="ml-2 text-sm text-stone-500">
-                      {new Date(s.started_at).toLocaleString()}
+                      {format.dateTime(new Date(s.started_at), {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      })}
                     </span>
                   </span>
-                  <span className="text-sm text-stone-600">{STATUS[s.status]}</span>
+                  <span className="text-sm text-stone-600">
+                    {t(`practice.status.${s.status}`)}
+                  </span>
                 </Link>
               </li>
             ))}

@@ -26,7 +26,4 @@ export function linePoints(
   ]);
 }
 
-export const mean = (xs: number[]) =>
-  xs.length ? round(xs.reduce((a, b) => a + b, 0) / xs.length) : null;
-
-const round = (x: number) => Math.round(x * 100) / 100;
+const round = (x: number) => Math.round(x * 100) / 100 || 0; // "|| 0" turns -0 into 0

@@ -1,15 +1,21 @@
-import { criterionLabel } from "@/lib/rubric";
+"use client";
+
+import { useTranslations } from "next-intl";
 import type { Evaluation } from "@/lib/types";
 
 export function Feedback({ evaluation: ev }: { evaluation: Evaluation }) {
+  const t = useTranslations();
   return (
     <section className="space-y-4" aria-labelledby="feedback-title">
       <div className="card flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 id="feedback-title" className="text-xl font-semibold">
-            Session feedback
+            {t("feedback.title")}
           </h2>
-          <p className="text-stone-600">{ev.summary}</p>
+          {/* Evaluator output is English; it is shown as written, never machine-translated. */}
+          <p className="text-stone-600" lang="en">
+            {ev.summary}
+          </p>
         </div>
         <p className="text-3xl font-bold text-teal-800">
           {ev.overall.toFixed(1)}
@@ -21,6 +27,7 @@ export function Feedback({ evaluation: ev }: { evaluation: Evaluation }) {
         <p
           key={w}
           role="alert"
+          lang="en"
           className="rounded-xl border border-red-300 bg-red-50 p-4 font-medium text-red-900"
         >
           ⚠️ {w}
@@ -31,7 +38,7 @@ export function Feedback({ evaluation: ev }: { evaluation: Evaluation }) {
         {ev.scores.map((s) => (
           <li key={s.criterion} className="card space-y-2">
             <div className="flex items-center justify-between gap-4">
-              <h3 className="font-semibold">{criterionLabel(s.criterion)}</h3>
+              <h3 className="font-semibold">{t(`rubric.${s.criterion}`)}</h3>
               <ScoreDots score={s.score} />
             </div>
             {s.evidence && (
@@ -40,19 +47,21 @@ export function Feedback({ evaluation: ev }: { evaluation: Evaluation }) {
               </blockquote>
             )}
             <p className="text-sm">
-              <span className="font-medium text-amber-700">Try next time: </span>
-              {s.tip}
+              <span className="font-medium text-amber-700">{t("feedback.tryNext")} </span>
+              <span lang="en">{s.tip}</span>
             </p>
           </li>
         ))}
       </ul>
+      <p className="text-xs text-stone-500">{t("feedback.llmNote")}</p>
     </section>
   );
 }
 
 function ScoreDots({ score }: { score: number }) {
+  const t = useTranslations("feedback");
   return (
-    <span className="flex items-center gap-1" aria-label={`${score} out of 5`}>
+    <span className="flex items-center gap-1" aria-label={t("score", { score })}>
       {[1, 2, 3, 4, 5].map((i) => (
         <span
           key={i}

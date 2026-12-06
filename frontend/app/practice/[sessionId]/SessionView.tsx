@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -15,6 +16,7 @@ const MAX_CHARS = 1000;
 export function SessionView() {
   const { sessionId } = useParams<{ sessionId: string }>();
   const user = useRequireUser(["trainee"]);
+  const t = useTranslations();
   const loaded = useApi<SessionDetail>(user ? `/roleplay/sessions/${sessionId}` : null);
   const [local, setLocal] = useState<SessionDetail | null>(null);
   const [draft, setDraft] = useState("");
@@ -72,16 +74,16 @@ export function SessionView() {
   return (
     <div className="space-y-6">
       <Link href="/practice" className="text-sm text-teal-700 hover:underline">
-        ← All personas
+        {t("session.back")}
       </Link>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">
-            Session with {s.persona.name}, {s.persona.age}
+            {t("session.title", { name: s.persona.name, age: s.persona.age })}
           </h1>
           <p className="text-sm text-stone-500">
-            AI role-play client · {s.language === "hinglish" ? "Hinglish" : "English"}
-            {active && ` · ${s.turns_left} turns left`}
+            {t("session.meta", { language: t(`languages.${s.language}`) })}
+            {active && t("session.turnsLeft", { count: s.turns_left })}
           </p>
         </div>
         {s.status !== "evaluated" && (
@@ -89,20 +91,22 @@ export function SessionView() {
             className="btn-ghost"
             onClick={end}
             disabled={busy !== null || !hasTraineeTurn}
-            title={hasTraineeTurn ? undefined : "Say something first"}
+            title={hasTraineeTurn ? undefined : t("session.sayFirst")}
           >
             {busy === "end"
-              ? "Evaluating…"
+              ? t("session.evaluating")
               : s.status === "eval_failed"
-                ? "Retry feedback"
-                : "End & get feedback"}
+                ? t("session.retryFeedback")
+                : t("session.end")}
           </button>
         )}
       </div>
 
       <Transcript messages={s.messages} clientName={s.persona.name}>
         {busy === "send" && (
-          <li className="animate-pulse text-sm text-stone-500">{s.persona.name} is typing…</li>
+          <li className="animate-pulse text-sm text-stone-500">
+            {t("session.typing", { name: s.persona.name })}
+          </li>
         )}
         <li ref={bottom} aria-hidden />
       </Transcript>
@@ -112,7 +116,7 @@ export function SessionView() {
       {active && (
         <form onSubmit={send} className="flex items-end gap-2">
           <label className="sr-only" htmlFor="reply">
-            Your reply
+            {t("session.yourReply")}
           </label>
           <textarea
             id="reply"
@@ -120,7 +124,7 @@ export function SessionView() {
             rows={2}
             maxLength={MAX_CHARS}
             value={draft}
-            placeholder="Type your response…"
+            placeholder={t("session.placeholder")}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
@@ -131,7 +135,7 @@ export function SessionView() {
             disabled={busy !== null}
           />
           <button className="btn-primary" disabled={busy !== null || !draft.trim()}>
-            Send
+            {t("session.send")}
           </button>
         </form>
       )}

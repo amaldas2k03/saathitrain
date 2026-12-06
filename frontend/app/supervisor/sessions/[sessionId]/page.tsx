@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense } from "react";
@@ -21,6 +22,8 @@ export default function SupervisorSessionPage() {
 function SessionReview() {
   const { sessionId } = useParams<{ sessionId: string }>();
   const user = useRequireUser(["supervisor", "admin"]);
+  const t = useTranslations();
+  const format = useFormatter();
   const { data: s, error, reload } = useApi<SupervisorSessionDetail>(
     user ? `/supervisor/sessions/${sessionId}` : null,
   );
@@ -38,16 +41,23 @@ function SessionReview() {
       </Link>
       <div>
         <h1 className="text-2xl font-bold">
-          {s.trainee.full_name} with {s.persona.name}, {s.persona.age}
+          {t("supervisor.reviewTitle", {
+            trainee: s.trainee.full_name,
+            persona: s.persona.name,
+            age: s.persona.age,
+          })}
         </h1>
         <p className="text-sm text-stone-500">
-          {new Date(s.started_at).toLocaleString()} ·{" "}
-          {s.language === "hinglish" ? "Hinglish" : "English"} · {s.messages.length} messages
+          {t("supervisor.reviewMeta", {
+            date: format.dateTime(new Date(s.started_at), { dateStyle: "medium", timeStyle: "short" }),
+            language: t(`languages.${s.language}`),
+            count: s.messages.length,
+          })}
         </p>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-2">
-          <h2 className="text-lg font-semibold">Transcript</h2>
+          <h2 className="text-lg font-semibold">{t("supervisor.transcript")}</h2>
           <Transcript
             messages={s.messages}
             clientName={s.persona.name}
@@ -58,7 +68,7 @@ function SessionReview() {
           {s.evaluation ? (
             <Feedback evaluation={s.evaluation} />
           ) : (
-            <p className="card text-stone-500">Not evaluated yet.</p>
+            <p className="card text-stone-500">{t("supervisor.notEvaluated")}</p>
           )}
         </div>
       </div>

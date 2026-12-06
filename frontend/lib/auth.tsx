@@ -46,6 +46,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     logout: () => {
       clearToken();
       setUser(null);
+      // The offline cache holds this user's course progress; drop it on shared devices.
+      if ("caches" in window) void caches.delete("saathi-api");
     },
   };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
