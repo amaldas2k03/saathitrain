@@ -21,6 +21,11 @@ class LLMResult:
 class LLMError(Exception):
     """Provider call failed (network, HTTP error, or unexpected response shape)."""
 
+    def __init__(self, message: str, status: int | None = None, retry_after: float | None = None):
+        super().__init__(message)
+        self.status = status
+        self.retry_after = retry_after
+
 
 class LLMClient(Protocol):
     provider: str
@@ -40,6 +45,10 @@ def post_json(
         raise LLMError(f"network error: {e}") from e
     if res.status_code >= 400:
         # Don't echo the body: it can contain request details. Status is enough to debug.
-        raise LLMError(f"provider returned HTTP {res.status_code}")
+        try:
+            retry_after = float(res.headers.get("retry-after", ""))
+        except ValueError:
+            retry_after = None
+        raise LLMError(f"provider returned HTTP {res.status_code}", res.status_code, retry_after)
     data: dict[str, Any] = res.json()
     return data

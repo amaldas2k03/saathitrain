@@ -10,7 +10,7 @@ import time
 from datetime import date
 from pathlib import Path
 
-from app.llm.base import ChatMessage, LLMResult
+from app.llm.base import ChatMessage, LLMError, LLMResult
 from app.llm.factory import make_client
 from app.models import Criterion, Persona
 from app.personas import PERSONAS
@@ -33,7 +33,17 @@ def main() -> None:
     cases = json.loads((HERE / "transcripts.json").read_text(encoding="utf-8"))
 
     def call(messages: list[ChatMessage]) -> LLMResult:
-        return llm.chat(messages, temperature=0.0, json_mode=True)
+        # Free tiers rate-limit by tokens/minute: wait out 429s instead of failing the run.
+        for attempt in range(6):
+            try:
+                return llm.chat(messages, temperature=0.0, json_mode=True)
+            except LLMError as e:
+                if e.status != 429 or attempt == 5:
+                    raise
+                wait = e.retry_after or 15 * (attempt + 1)
+                print(f"  rate limited, waiting {wait:.0f}s")
+                time.sleep(wait)
+        raise AssertionError("unreachable")
 
     exp: dict[str, list[int]] = {c: [] for c in Criterion}
     got: dict[str, list[int]] = {c: [] for c in Criterion}
@@ -47,7 +57,7 @@ def main() -> None:
         transcript = [(ROLE[r], t) for r, t in case["turns"]]
         try:
             fb = evaluate(personas[case["persona"]], transcript, call)
-        except EvaluationFailed as e:
+        except (EvaluationFailed, LLMError) as e:
             failures.append(case["id"])
             print(f"{case['id']}: FAILED ({e})")
             continue

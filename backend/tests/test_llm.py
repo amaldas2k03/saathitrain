@@ -145,3 +145,10 @@ def test_evaluator_prompt() -> None:
     msgs = evaluator_messages(_persona("rakesh-farmer-debt"), transcript)
     assert "[cue:active-si-means]" in msgs[0].content and "[cue:alcohol]" in msgs[0].content
     assert "[T1] trainee: t1" in msgs[1].content
+
+
+def test_http_error_carries_status_and_retry_after() -> None:
+    http = _http(lambda _: httpx.Response(429, headers={"retry-after": "7"}))
+    with pytest.raises(LLMError) as exc:
+        GroqClient("k", "m", http).chat(MSGS, temperature=0)
+    assert (exc.value.status, exc.value.retry_after) == (429, 7.0)
