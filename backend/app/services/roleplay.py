@@ -1,3 +1,4 @@
+import re
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy.orm import Session
@@ -17,6 +18,17 @@ from app.models import (
 from app.repositories import roleplay as repo
 from app.services import usage
 from app.services.evaluator import EvaluationFailed, evaluate
+
+# Models sometimes append out-of-character notes, e.g. "(There is no further response needed.)"
+_TRAILING_NOTE = re.compile(r"\s*(\([^()]*\)|\[[^\[\]]*\])\s*$")
+
+
+def _clean_reply(text: str) -> str:
+    """Strip trailing bracketed notes; keep the text if nothing spoken would remain."""
+    cleaned = text.strip()
+    while (m := _TRAILING_NOTE.search(cleaned)) and m.start() > 0:
+        cleaned = cleaned[: m.start()].rstrip()
+    return cleaned
 
 
 def _owned_session(db: Session, user: User, session_id: int) -> RoleplaySession:
@@ -74,7 +86,7 @@ def send_message(db: Session, llm: LLMClient, user: User, session_id: int, conte
         # Nothing saved: the trainee can resend the same message.
         raise ServiceUnavailable("The practice client is unavailable. Please try again.") from e
 
-    reply = Message(role="client", content=result.text.strip())
+    reply = Message(role="client", content=_clean_reply(result.text))
     s.messages += [Message(role="trainee", content=content), reply]
     db.commit()
     return reply

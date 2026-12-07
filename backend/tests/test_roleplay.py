@@ -95,6 +95,26 @@ def test_send_message_gets_reply_and_logs_usage(client, trainee, session, llm, d
     assert usage.session_id == session["id"]
 
 
+@pytest.mark.parametrize(
+    ("raw", "saved"),
+    [
+        (
+            "Haan, kabhi aise thoughts aate hain.(There is no further response needed.)",
+            "Haan, kabhi aise thoughts aate hain.",
+        ),
+        ("I can't sleep. [end of reply] (sighs)", "I can't sleep."),
+        ("My mother (she's 70) lives alone.", "My mother (she's 70) lives alone."),
+        ("(sighs)", "(sighs)"),
+    ],
+)
+def test_client_reply_drops_trailing_notes(client, trainee, session, llm, raw, saved) -> None:
+    llm.responses.append(raw)
+    r = client.post(
+        f"{API}/roleplay/sessions/{session['id']}/messages", headers=trainee, json={"content": "hi"}
+    )
+    assert r.json()["content"] == saved
+
+
 def test_llm_failure_saves_nothing_but_logs(client, trainee, session, llm, db) -> None:
     llm.responses.append(LLMError("down"))
     r = client.post(
