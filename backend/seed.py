@@ -111,7 +111,10 @@ def seed_history(
     for trainee in trainees:
         skill = rng.uniform(1.6, 3.4)  # starting overall level
         growth = rng.uniform(0.15, 0.45)  # improvement per session
-        start = now - timedelta(days=rng.randint(28, 42))
+        # Furthest session lands 4 + 5*7 days (+17h) after start, so start >= 42 days ago keeps
+        # all history in the past.
+        start = now - timedelta(days=rng.randint(42, 56))
+        gap = rng.randint(3, 7)  # days between sessions; fixed per trainee so order holds
 
         # Quiz history: modules in order, sometimes failing first.
         for k, module in enumerate(modules[: rng.randint(0, 3)]):
@@ -137,7 +140,7 @@ def seed_history(
             persona = personas[rng.choice(list(personas))]
             target = skill + growth * k + rng.uniform(-0.4, 0.4)
             case = _closest_transcript(persona.slug, target)
-            begun = start + timedelta(days=4 + k * rng.randint(3, 7), hours=rng.randint(9, 17))
+            begun = start + timedelta(days=4 + k * gap, hours=rng.randint(9, 17))
             seed_session(db, rng, trainee, persona, case, begun)
 
 

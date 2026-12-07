@@ -1,3 +1,5 @@
+from datetime import UTC, datetime
+
 from sqlalchemy import func, select
 
 from app.models import (
@@ -35,6 +37,13 @@ def test_seed_creates_required_demo_data(db) -> None:
         assert len(ev.scores) == 5
         if any(c["missed"] for c in ev.risk_cue_results):
             assert ev.flagged
+    # History is in the past and each trainee's sessions are in creation order.
+    now = datetime.now(UTC).replace(tzinfo=None)
+    by_trainee: dict[int, list[datetime]] = {}
+    for s in db.scalars(select(RoleplaySession).order_by(RoleplaySession.id)):
+        assert s.ended_at is not None and s.ended_at.replace(tzinfo=None) < now
+        by_trainee.setdefault(s.trainee_id, []).append(s.started_at.replace(tzinfo=None))
+    assert all(times == sorted(times) for times in by_trainee.values())
 
 
 def test_seed_is_repeatable(db) -> None:
