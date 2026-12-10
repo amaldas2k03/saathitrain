@@ -4,38 +4,64 @@
   --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Design tokens, named to match the Figma variables (color/accent -> --color-accent). */
+@theme {
+  --color-accent: #0f766e;
+  --color-accent-strong: #115e59;
+  --color-accent-soft: #e3f1ee;
+  --color-on-accent: #ffffff;
+  --color-bg: #faf8f5;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f0eb;
+  --color-border: #e5e0d8;
+  --color-border-strong: #8a847c; /* 3.7:1 on white, for inputs and outlined controls */
+  --color-text: #1c1917;
+  --color-text-muted: #57534e;
+  --color-score-high: #0f766e;
+  --color-score-high-bg: #e3f1ee;
+  --color-score-mid: #57534e;
+  --color-score-mid-bg: #efece7;
+  --color-score-low: #9a3412;
+  --color-score-low-bg: #fdf0e7;
+  --color-risk: #b42318;
+  --color-risk-bg: #fef3f2;
+  --color-risk-border: #f4b5ae;
+}
+
 :root {
   color-scheme: light;
 }
 
 body {
-  background: #faf7f2;
-  color: #292524;
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 @utility card {
-  @apply rounded-2xl border border-stone-200 bg-white p-5 shadow-sm;
+  @apply rounded-2xl border border-border bg-surface p-5;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-2 font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-muted disabled:text-text-muted;
 }
 @utility btn-primary {
-  @apply btn bg-teal-700 text-white hover:bg-teal-800;
+  @apply btn bg-accent text-on-accent hover:bg-accent-strong;
 }
 @utility btn-ghost {
-  @apply btn border border-stone-300 bg-white text-stone-800 hover:bg-stone-100;
+  @apply btn border border-border-strong bg-surface text-accent hover:bg-accent-soft;
 }
 @utility input {
-  @apply w-full rounded-xl border border-stone-300 bg-white px-3 py-2 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20;
+  @apply min-h-12 w-full rounded-xl border border-border-strong bg-surface px-4 py-3 text-base placeholder:text-text-muted focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none;
 }
 
 /* Lesson markdown (no typography plugin) */
-.lesson h1 { @apply mb-4 text-3xl font-semibold text-stone-900; }
-.lesson h2 { @apply mt-8 mb-3 text-2xl font-semibold text-stone-900; }
+.lesson h1 { @apply mb-4 text-3xl leading-tight font-semibold text-text; }
+.lesson h2 { @apply mt-8 mb-3 text-2xl font-semibold text-text; }
 .lesson h3 { @apply mt-6 mb-2 text-xl font-semibold; }
-.lesson p { @apply my-4 leading-relaxed; }
+.lesson p { @apply my-4 leading-7; }
 .lesson ul { @apply my-4 list-disc space-y-1 pl-6; }
 .lesson ol { @apply my-4 list-decimal space-y-1 pl-6; }
-.lesson blockquote { @apply my-4 border-l-4 border-amber-400 bg-amber-50 px-4 py-2 italic; }
-.lesson strong { @apply font-semibold text-stone-900; }
-.lesson a { @apply text-teal-700 underline; }
+/* No italics: Mukta has no true italic, so Devanagari would be faked-slanted. */
+.lesson blockquote { @apply my-4 border-l-3 border-accent pl-4 font-medium; }
+.lesson em { @apply font-medium not-italic; }
+.lesson strong { @apply font-semibold text-text; }
+.lesson a { @apply text-accent underline; }

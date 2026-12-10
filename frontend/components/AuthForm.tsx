@@ -59,7 +59,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           />
         </label>
         {error && (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="text-sm text-score-low">
             {error}
           </p>
         )}
@@ -67,9 +67,9 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           {busy ? t("wait") : isLogin ? t("logIn") : t("createAccount")}
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-stone-600">
+      <p className="mt-4 text-center text-sm text-text-muted">
         {isLogin ? t("newHere") : t("haveAccount")}{" "}
-        <Link href={isLogin ? "/register" : "/login"} className="text-teal-700 underline">
+        <Link href={isLogin ? "/register" : "/login"} className="text-accent underline">
           {isLogin ? t("createLink") : t("logInLink")}
         </Link>
       </p>

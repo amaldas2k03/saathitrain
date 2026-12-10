@@ -1,4 +1,4 @@
-# Deploying SaathiTrain (free tiers)
+# Deploying EchoCare (free tiers)
 
 Three free services: **Neon** (Postgres), **Render** (FastAPI), **Vercel** (Next.js).
 Supabase works instead of Neon; use its "connection string" the same way.
@@ -32,7 +32,11 @@ The free plan sleeps after ~15 minutes idle, so the first request after a pause 
 
 1. **Add New → Project**, import the repo, set **Root Directory** to `frontend`.
 2. Environment variable: `NEXT_PUBLIC_API_URL=https://<your-api>.onrender.com/api/v1`
-3. Deploy, then put the Vercel URL into Render's `CORS_ORIGINS`.
+   (required: the build fails on Vercel without it, since it is baked into the bundle).
+   Changing it later needs a redeploy.
+3. Leave the framework preset as **Next.js** and the build/output settings at their defaults.
+4. Deploy, then put the Vercel URL into Render's `CORS_ORIGINS` (e.g.
+   `["https://echocare.vercel.app"]`, no trailing slash) and redeploy the API.
 
 ## Checklist
 

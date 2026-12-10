@@ -11,12 +11,12 @@ export default function Home() {
   return (
     <div className="space-y-8 py-6">
       <section className="space-y-4">
-        <p className="font-medium text-amber-600">{t("eyebrow")}</p>
-        <h1 className="text-4xl font-bold leading-tight text-stone-900 sm:text-5xl">
+        <p className="font-medium text-accent">{t("eyebrow")}</p>
+        <h1 className="text-4xl font-bold leading-tight text-text sm:text-5xl">
           {t("title1")} <br />
           {t("title2")}
         </h1>
-        <p className="max-w-2xl text-lg text-stone-600">{t("intro")}</p>
+        <p className="max-w-2xl text-lg text-text-muted">{t("intro")}</p>
         <div className="flex gap-3">
           {user ? (
             <Link href={user.role === "trainee" ? "/learn" : "/supervisor"} className="btn-primary">
@@ -34,7 +34,7 @@ export default function Home() {
           )}
         </div>
       </section>
-      <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+      <p className="rounded-xl border border-border bg-surface-muted p-4 text-sm text-text">
         {t("disclaimer")}
       </p>
     </div>

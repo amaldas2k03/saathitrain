@@ -30,30 +30,39 @@ export function LessonView() {
 
   return (
     <div className="space-y-6">
-      <Link href={base} className="text-sm text-teal-700 hover:underline">
+      <Link
+        href={base}
+        className="inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline"
+      >
         ← {pick(mod.data.title)}
       </Link>
-      <p className="text-sm text-stone-500">
-        {t("lessonOf", { n: idx + 1, total: lessons.length })}
-      </p>
-      <article className="lesson card px-6 py-8 sm:px-10">
+      <div className="space-y-2">
+        <p className="text-sm font-medium text-text-muted">
+          {t("lessonOf", { n: idx + 1, total: lessons.length })}
+        </p>
+        <div className="flex gap-1" aria-hidden>
+          {lessons.map((l, i) => (
+            <span key={l.id} className={`h-1.5 flex-1 rounded-full ${i <= idx ? "bg-accent" : "bg-surface-muted"}`} />
+          ))}
+        </div>
+      </div>
+      <article className="lesson card px-5 py-6 sm:px-10 sm:py-8">
         <Markdown>{pick(lesson.data.body_md)}</Markdown>
       </article>
-      <nav className="flex justify-between gap-4">
-        {prev ? (
-          <Link href={`${base}/lessons/${prev.id}`} className="btn-ghost">
-            ← {pick(prev.title)}
-          </Link>
-        ) : (
-          <span />
-        )}
+      {/* Stacked on phones so long (Hindi) lesson titles never squeeze side by side; next comes first. */}
+      <nav className="flex flex-col gap-2 sm:flex-row-reverse sm:justify-between">
         {next ? (
-          <Link href={`${base}/lessons/${next.id}`} className="btn-primary">
-            {pick(next.title)} →
+          <Link href={`${base}/lessons/${next.id}`} className="btn-primary text-center">
+            {t("nextLesson", { title: pick(next.title) })}
           </Link>
         ) : (
           <Link href={`${base}/quiz`} className="btn-primary">
             {t("takeQuizNext")}
+          </Link>
+        )}
+        {prev && (
+          <Link href={`${base}/lessons/${prev.id}`} className="btn-ghost text-center">
+            {t("prevLesson", { title: pick(prev.title) })}
           </Link>
         )}
       </nav>

@@ -21,23 +21,23 @@ export function ModuleView() {
 
   return (
     <div className="space-y-6">
-      <Link href="/learn" className="text-sm text-teal-700 hover:underline">
+      <Link href="/learn" className="text-sm text-accent hover:underline">
         {t("allModules")}
       </Link>
       <div>
-        <p className="text-sm text-stone-500">{t("module", { n: m.position })}</p>
+        <p className="text-sm text-text-muted">{t("module", { n: m.position })}</p>
         <h1 className="text-3xl font-bold">{pick(m.title)}</h1>
-        <p className="mt-1 text-stone-600">{pick(m.description)}</p>
+        <p className="mt-1 text-text-muted">{pick(m.description)}</p>
       </div>
 
-      <ol className="card divide-y divide-stone-100 p-0">
+      <ol className="card divide-y divide-border p-0">
         {m.lessons.map((l, i) => (
           <li key={l.id}>
             <Link
               href={`/learn/${m.id}/lessons/${l.id}`}
-              className="flex items-center gap-4 px-5 py-4 hover:bg-stone-50"
+              className="flex items-center gap-4 px-5 py-4 hover:bg-bg"
             >
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-teal-50 font-semibold text-teal-800">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent-soft font-semibold text-accent">
                 {i + 1}
               </span>
               <span className="font-medium">{pick(l.title)}</span>
@@ -47,10 +47,10 @@ export function ModuleView() {
       </ol>
 
       {m.question_count > 0 && (
-        <div className="card flex flex-wrap items-center justify-between gap-4 bg-teal-50/50">
+        <div className="card flex flex-wrap items-center justify-between gap-4 bg-accent-soft/50">
           <div>
             <h2 className="font-semibold">{t("quizTitle")}</h2>
-            <p className="text-sm text-stone-600">
+            <p className="text-sm text-text-muted">
               {t("quizMeta", { count: m.question_count, threshold: m.pass_threshold })}
               {m.best_score !== null && t("yourBest", { best: m.best_score })}
             </p>

@@ -1,4 +1,4 @@
-// SaathiTrain service worker: makes lessons readable offline.
+// EchoCare service worker: makes lessons readable offline.
 //
 // - Static assets (hashed JS/CSS, fonts, icons): cache-first.
 // - Pages and course API reads (modules, lessons): network-first, falling back to the last

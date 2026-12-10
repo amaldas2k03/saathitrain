@@ -51,7 +51,7 @@ export function QuizView() {
 
   return (
     <div className="space-y-6">
-      <Link href={`/learn/${moduleId}`} className="text-sm text-teal-700 hover:underline">
+      <Link href={`/learn/${moduleId}`} className="text-sm text-accent hover:underline">
         {t("back")}
       </Link>
       <h1 className="text-3xl font-bold">{t("title")}</h1>
@@ -59,12 +59,12 @@ export function QuizView() {
       {result && (
         <div
           role="status"
-          className={`card ${result.passed ? "border-teal-300 bg-teal-50" : "border-amber-300 bg-amber-50"}`}
+          className={`card ${result.passed ? "border-accent bg-accent-soft" : "border-border bg-score-mid-bg"}`}
         >
           <p className="text-2xl font-bold">
             {t(result.passed ? "passed" : "notYet", { score: result.score_pct })}
           </p>
-          <p className="text-stone-700">
+          <p className="text-text-muted">
             {t("passMark", { threshold: quiz.pass_threshold })}{" "}
             {result.passed ? t("wellDone") : t("review")}
           </p>
@@ -93,13 +93,13 @@ export function QuizView() {
                     const chosen = answers[q.id] === oi;
                     const tone = !r
                       ? chosen
-                        ? "border-teal-600 bg-teal-50"
-                        : "border-stone-200 hover:bg-stone-50"
+                        ? "border-accent bg-accent-soft"
+                        : "border-border hover:bg-bg"
                       : oi === r.correct_index
-                        ? "border-teal-600 bg-teal-50"
+                        ? "border-accent bg-accent-soft"
                         : chosen
-                          ? "border-red-400 bg-red-50"
-                          : "border-stone-200 opacity-70";
+                          ? "border-score-low bg-score-low-bg"
+                          : "border-border opacity-70";
                     return (
                       <label
                         key={oi}
@@ -110,7 +110,7 @@ export function QuizView() {
                           name={`q${q.id}`}
                           checked={chosen}
                           onChange={() => setAnswers((a) => ({ ...a, [q.id]: oi }))}
-                          className="accent-teal-700"
+                          className="accent-accent"
                         />
                         {pick(opt)}
                       </label>
@@ -119,7 +119,7 @@ export function QuizView() {
                 </div>
               </fieldset>
               {r && (
-                <p className={`mt-3 text-sm ${r.correct ? "text-teal-800" : "text-red-800"}`}>
+                <p className={`mt-3 text-sm ${r.correct ? "text-accent" : "text-score-low"}`}>
                   {r.correct ? `${t("correct")} ` : r.chosen === null ? `${t("notAnswered")} ` : "✗ "}
                   {pick(r.explanation)}
                 </p>
@@ -134,7 +134,7 @@ export function QuizView() {
           <button className="btn-primary" onClick={submit} disabled={busy || answered === 0}>
             {busy ? t("submitting") : t("submit")}
           </button>
-          <span className="text-sm text-stone-500">
+          <span className="text-sm text-text-muted">
             {t("answered", { answered, total: quiz.questions.length })}
           </span>
         </div>

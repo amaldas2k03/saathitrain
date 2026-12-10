@@ -17,14 +17,14 @@ export function Transcript({
 }) {
   const t = useTranslations("session");
   return (
-    <ol className="card space-y-3" aria-live="polite">
+    <ol className="space-y-3" aria-live="polite">
       {messages.map((m) => (
         <li key={m.id} className={`flex ${m.role === "trainee" ? "justify-end" : ""}`}>
           <p
-            className={`max-w-[80%] rounded-2xl px-4 py-2 whitespace-pre-wrap ${
+            className={`max-w-[80%] rounded-2xl px-4 py-3 whitespace-pre-wrap ${
               m.role === "trainee"
-                ? "rounded-br-sm bg-teal-700 text-white"
-                : "rounded-bl-sm bg-stone-100 text-stone-900"
+                ? "rounded-br-sm bg-accent text-on-accent"
+                : "rounded-bl-sm border border-border bg-surface text-text"
             }`}
           >
             <span className="sr-only">
