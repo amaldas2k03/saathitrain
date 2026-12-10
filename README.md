@@ -1,11 +1,11 @@
-# SaathiTrain
+# EchoCare
 
 **A training and skill-tracking platform for community mental-health workers.** Trainees take
 short bilingual lessons, pass quizzes, and practise counselling conversations with an AI
 role-play client. An AI evaluator scores each conversation against a rubric, and supervisors
 track every trainee's competencies over time.
 
-> ⚠️ **Disclaimer.** SaathiTrain is a portfolio project and a **training simulator, not a
+> ⚠️ **Disclaimer.** EchoCare is a portfolio project and a **training simulator, not a
 > clinical tool**. It must not be used with real clients or for real assessment. All people,
 > personas, transcripts and records in this repository are fictional. If you or someone you
 > know needs help in India, call **Tele-MANAS 14416** or **112** in an emergency.
@@ -16,7 +16,7 @@ Programmes that train community health workers as first-line mental-health suppo
 Wysa for Impact's BHA Fellows programme, which inspired this project) need lots of
 *practice*, not just theory. Role-plays with peers are hard to schedule, rarely in the
 worker's own language mix, and leave supervisors with little visibility into who is
-improving and who is missing risk cues. SaathiTrain explores what a lightweight, free-tier,
+improving and who is missing risk cues. EchoCare explores what a lightweight, free-tier,
 bilingual practice loop could look like:
 
 1. **Learn**: micro-lessons in English and Hindi, readable offline once opened.

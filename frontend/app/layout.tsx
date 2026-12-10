@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Mukta } from "next/font/google";
-import { Footer, Header } from "@/components/Header";
+import { Suspense } from "react";
+import { Footer, Header, TabBar } from "@/components/Header";
 import { ServiceWorker } from "@/components/ServiceWorker";
 import { AuthProvider } from "@/lib/auth";
 import { I18nProvider } from "@/lib/i18n";
@@ -14,7 +15,7 @@ const mukta = Mukta({
 });
 
 export const metadata: Metadata = {
-  title: "SaathiTrain",
+  title: "EchoCare",
   description: "Training and practice for community mental-health workers (demo).",
 };
 
@@ -26,9 +27,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans text-[17px]">
         <I18nProvider>
           <AuthProvider>
-            <Header />
+            {/* Header and TabBar read the URL (active link), which must stream in after prerender. */}
+            <Suspense fallback={<div className="h-15 border-b border-border bg-surface" />}>
+              <Header />
+            </Suspense>
             <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">{children}</main>
             <Footer />
+            <Suspense>
+              <TabBar />
+            </Suspense>
             <ServiceWorker />
           </AuthProvider>
         </I18nProvider>

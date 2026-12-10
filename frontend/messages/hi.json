@@ -4,7 +4,8 @@
     "tryAgain": "फिर से कोशिश करें",
     "outOf5": "{score} / 5",
     "noData": "कोई डेटा नहीं",
-    "offline": "आप ऑफ़लाइन हैं। जो पाठ आपने पहले खोले थे, वे अब भी उपलब्ध हैं।"
+    "offlineTitle": "आप ऑफ़लाइन हैं",
+    "offlineDetail": "जो पाठ आपने पहले खोले थे, वे अब भी उपलब्ध हैं।"
   },
   "nav": {
     "learn": "सीखें",
@@ -49,7 +50,7 @@
     "completed": "{total} में से {passed} मॉड्यूल पूरे",
     "module": "मॉड्यूल {n}",
     "counts": "{lessons} पाठ · {questions} क्विज़ प्रश्न",
-    "passedBadge": "✓ पास · {score}%",
+    "passedBadge": "पास · {score}%",
     "bestBadge": "सबसे अच्छा {best}% · चाहिए {need}%",
     "allModules": "← सभी मॉड्यूल",
     "quizTitle": "मॉड्यूल क्विज़",
@@ -58,7 +59,9 @@
     "takeQuiz": "क्विज़ दें",
     "retakeQuiz": "क्विज़ फिर से दें",
     "lessonOf": "पाठ {n} / {total}",
-    "takeQuizNext": "क्विज़ दें →"
+    "takeQuizNext": "क्विज़ दें →",
+    "nextLesson": "अगला पाठ: {title}",
+    "prevLesson": "पिछला पाठ: {title}"
   },
   "quiz": {
     "back": "← मॉड्यूल पर वापस",
@@ -92,8 +95,6 @@
   "session": {
     "back": "← सभी पर्सोना",
     "title": "{name}, {age} के साथ सत्र",
-    "meta": "AI रोल-प्ले क्लाइंट · {language}",
-    "turnsLeft": " · {count} बारी बाकी",
     "sayFirst": "पहले कुछ कहें",
     "evaluating": "मूल्यांकन हो रहा है…",
     "retryFeedback": "फ़ीडबैक फिर से लें",
@@ -102,14 +103,20 @@
     "yourReply": "आपका जवाब",
     "placeholder": "अपना जवाब लिखें…",
     "send": "भेजें",
-    "you": "आप"
+    "you": "आप",
+    "turnsLabel": "बची हुई बारी",
+    "turnsCount": "{total} में से {left}",
+    "aiNote": "AI पात्र के साथ रोल-प्ले। यह असली व्यक्ति नहीं है।"
   },
   "languages": { "en": "English", "hinglish": "Hinglish" },
   "feedback": {
     "title": "सत्र फ़ीडबैक",
     "tryNext": "अगली बार आज़माएँ:",
     "score": "5 में से {score}",
-    "llmNote": "फ़ीडबैक AI मूल्यांकनकर्ता अंग्रेज़ी में लिखता है।"
+    "llmNote": "फ़ीडबैक AI मूल्यांकनकर्ता अंग्रेज़ी में लिखता है।",
+    "overallScore": "कुल स्कोर",
+    "viewTranscript": "बातचीत देखें · {count} संदेश",
+    "newSession": "नया सत्र शुरू करें"
   },
   "rubric": {
     "empathy": "सहानुभूति",
@@ -126,7 +133,10 @@
     "show": "दिखाएँ",
     "trendLabel": "{count} सत्रों में स्कोर का रुझान: {values}",
     "flagged": "फ़्लैग किया गया",
-    "caption": "सत्र क्रम में (1 = सबसे पुराना)। लाल बिंदु फ़्लैग किए गए सत्र हैं।"
+    "caption": "सत्र क्रम में (1 = सबसे पुराना)।",
+    "trendIntro": "हर सत्र का कुल स्कोर, पुराने से नए क्रम में। सत्र खोलने के लिए किसी बिंदु को चुनें।",
+    "legendScore": "सत्र स्कोर (भरा बिंदु)",
+    "legendFlagged": "फ़्लैग किया गया सत्र (खुला घेरा)"
   },
   "profile": {
     "competencyTitle": "दक्षता प्रोफ़ाइल",
@@ -134,7 +144,9 @@
     "trendTitle": "सत्रों में रुझान",
     "sessions": "मूल्यांकित सत्र",
     "flagged": "फ़्लैग",
-    "myProgress": "मेरी प्रगति"
+    "myProgress": "मेरी प्रगति",
+    "focusArea": "ध्यान दें · सबसे कम",
+    "flaggedSessions": "{count, plural, one {# फ़्लैग किया गया सत्र} other {# फ़्लैग किए गए सत्र}}"
   },
   "supervisor": {
     "cohort": "समूह",
@@ -155,7 +167,15 @@
     "reviewTitle": "{trainee} — {persona}, {age} के साथ",
     "reviewMeta": "{date} · {language} · {count} संदेश",
     "transcript": "बातचीत",
-    "notEvaluated": "अभी मूल्यांकन नहीं हुआ।"
+    "notEvaluated": "अभी मूल्यांकन नहीं हुआ।",
+    "traineeCount": "{count, plural, one {# प्रशिक्षु} other {# प्रशिक्षु}}",
+    "cardStats": "{modules, plural, one {# मॉड्यूल} other {# मॉड्यूल}} · {sessions, plural, one {# सत्र} other {# सत्र}}",
+    "flaggedCount": "{count} फ़्लैग",
+    "riskScreeningReason": "जोखिम जाँच का स्कोर 2 या कम",
+    "sortWeakestFirst": "क्रम: {column}, सबसे कमज़ोर पहले",
+    "levelHigh": "मज़बूत",
+    "levelMid": "विकसित हो रहा",
+    "levelLow": "सहायता चाहिए"
   },
   "usage": {
     "title": "LLM उपयोग (पिछले 30 दिन)",

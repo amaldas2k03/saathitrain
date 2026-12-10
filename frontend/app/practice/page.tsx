@@ -47,7 +47,7 @@ export default function PracticePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold">{t("practice.title")}</h1>
-            <p className="text-stone-600">{t("practice.intro")}</p>
+            <p className="text-text-muted">{t("practice.intro")}</p>
           </div>
           <label className="flex items-center gap-2 text-sm">
             {t("practice.clientSpeaks")}
@@ -69,11 +69,11 @@ export default function PracticePage() {
                 <h2 className="text-lg font-semibold">
                   {p.name}, {p.age}
                 </h2>
-                <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs text-stone-700">
+                <span className="rounded-full bg-surface-muted px-2 py-0.5 text-xs text-text-muted">
                   {t(`difficulty.${p.difficulty as 1 | 2 | 3}`)}
                 </span>
               </div>
-              <p className="flex-1 text-stone-600">{pick(p.summary)}</p>
+              <p className="flex-1 text-text-muted">{pick(p.summary)}</p>
               <button
                 className="btn-primary self-start"
                 disabled={starting !== null}
@@ -89,23 +89,23 @@ export default function PracticePage() {
       {sessions.data.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-xl font-semibold">{t("practice.yourSessions")}</h2>
-          <ul className="card divide-y divide-stone-100 p-0">
+          <ul className="card divide-y divide-border p-0">
             {sessions.data.map((s) => (
               <li key={s.id}>
                 <Link
                   href={`/practice/${s.id}`}
-                  className="flex items-center justify-between gap-4 px-5 py-3 hover:bg-stone-50"
+                  className="flex items-center justify-between gap-4 px-5 py-3 hover:bg-bg"
                 >
                   <span>
                     <span className="font-medium">{s.persona.name}</span>
-                    <span className="ml-2 text-sm text-stone-500">
+                    <span className="ml-2 text-sm text-text-muted">
                       {format.dateTime(new Date(s.started_at), {
                         dateStyle: "medium",
                         timeStyle: "short",
                       })}
                     </span>
                   </span>
-                  <span className="text-sm text-stone-600">
+                  <span className="text-sm text-text-muted">
                     {t(`practice.status.${s.status}`)}
                   </span>
                 </Link>

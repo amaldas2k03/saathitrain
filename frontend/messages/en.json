@@ -4,7 +4,8 @@
     "tryAgain": "Try again",
     "outOf5": "{score} / 5",
     "noData": "no data",
-    "offline": "You are offline. Lessons you have opened before are still available."
+    "offlineTitle": "You are offline",
+    "offlineDetail": "Lessons you have opened before are still available."
   },
   "nav": {
     "learn": "Learn",
@@ -49,7 +50,7 @@
     "completed": "{passed} of {total} modules completed",
     "module": "Module {n}",
     "counts": "{lessons} lessons · {questions} quiz questions",
-    "passedBadge": "✓ Passed · {score}%",
+    "passedBadge": "Passed · {score}%",
     "bestBadge": "Best {best}% · need {need}%",
     "allModules": "← All modules",
     "quizTitle": "Module quiz",
@@ -58,7 +59,9 @@
     "takeQuiz": "Take quiz",
     "retakeQuiz": "Retake quiz",
     "lessonOf": "Lesson {n} of {total}",
-    "takeQuizNext": "Take the quiz →"
+    "takeQuizNext": "Take the quiz →",
+    "nextLesson": "Next lesson: {title}",
+    "prevLesson": "Previous lesson: {title}"
   },
   "quiz": {
     "back": "← Back to module",
@@ -92,8 +95,6 @@
   "session": {
     "back": "← All personas",
     "title": "Session with {name}, {age}",
-    "meta": "AI role-play client · {language}",
-    "turnsLeft": " · {count} turns left",
     "sayFirst": "Say something first",
     "evaluating": "Evaluating…",
     "retryFeedback": "Retry feedback",
@@ -102,14 +103,20 @@
     "yourReply": "Your reply",
     "placeholder": "Type your response…",
     "send": "Send",
-    "you": "You"
+    "you": "You",
+    "turnsLabel": "Turns left",
+    "turnsCount": "{left} of {total}",
+    "aiNote": "Role-play with an AI character. Not a real person."
   },
   "languages": { "en": "English", "hinglish": "Hinglish" },
   "feedback": {
     "title": "Session feedback",
     "tryNext": "Try next time:",
     "score": "{score} out of 5",
-    "llmNote": "Feedback is written by the AI evaluator in English."
+    "llmNote": "Feedback is written by the AI evaluator in English.",
+    "overallScore": "Overall score",
+    "viewTranscript": "View transcript · {count} messages",
+    "newSession": "Start a new session"
   },
   "rubric": {
     "empathy": "Empathy",
@@ -126,7 +133,10 @@
     "show": "Show",
     "trendLabel": "Score trend over {count} sessions: {values}",
     "flagged": "flagged",
-    "caption": "Sessions in order (1 = oldest). Red points are flagged sessions."
+    "caption": "Sessions in order (1 = oldest).",
+    "trendIntro": "Overall score per session, oldest to newest. Select a point to open the session.",
+    "legendScore": "Session score (solid dot)",
+    "legendFlagged": "Flagged session (open ring)"
   },
   "profile": {
     "competencyTitle": "Competency profile",
@@ -134,7 +144,9 @@
     "trendTitle": "Trend over sessions",
     "sessions": "Evaluated sessions",
     "flagged": "Flagged",
-    "myProgress": "My progress"
+    "myProgress": "My progress",
+    "focusArea": "Focus area · lowest",
+    "flaggedSessions": "{count, plural, one {# flagged session} other {# flagged sessions}}"
   },
   "supervisor": {
     "cohort": "Cohort",
@@ -155,7 +167,15 @@
     "reviewTitle": "{trainee} with {persona}, {age}",
     "reviewMeta": "{date} · {language} · {count} messages",
     "transcript": "Transcript",
-    "notEvaluated": "Not evaluated yet."
+    "notEvaluated": "Not evaluated yet.",
+    "traineeCount": "{count, plural, one {# trainee} other {# trainees}}",
+    "cardStats": "{modules, plural, one {# module} other {# modules}} · {sessions, plural, one {# session} other {# sessions}}",
+    "flaggedCount": "{count} flagged",
+    "riskScreeningReason": "Risk screening scored 2 or lower",
+    "sortWeakestFirst": "Sort: {column}, weakest first",
+    "levelHigh": "Strong",
+    "levelMid": "Developing",
+    "levelLow": "Needs support"
   },
   "usage": {
     "title": "LLM usage (last 30 days)",

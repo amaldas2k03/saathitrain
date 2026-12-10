@@ -31,14 +31,14 @@ export default function UsagePage() {
           ] as const
         ).map(([label, value]) => (
           <div key={label} className="card">
-            <dt className="text-sm text-stone-500">{label}</dt>
+            <dt className="text-sm text-text-muted">{label}</dt>
             <dd className="text-2xl font-bold">{n(value)}</dd>
           </div>
         ))}
       </dl>
       <div className="card overflow-x-auto p-0">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-stone-200 bg-stone-50 text-stone-600">
+          <thead className="border-b border-border bg-bg text-text-muted">
             <tr>
               {(
                 [
@@ -60,7 +60,7 @@ export default function UsagePage() {
               )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-100">
+          <tbody className="divide-y divide-border">
             {data.map((r) => (
               <tr key={`${r.day}-${r.provider}-${r.purpose}`}>
                 <td className="px-3 py-2">{r.day}</td>
@@ -75,7 +75,7 @@ export default function UsagePage() {
             ))}
           </tbody>
         </table>
-        {data.length === 0 && <p className="p-5 text-stone-500">{t("none")}</p>}
+        {data.length === 0 && <p className="p-5 text-text-muted">{t("none")}</p>}
       </div>
     </div>
   );

@@ -1,5 +1,12 @@
 import type { NextConfig } from "next";
 
+// The API URL is inlined at build time; without it a Vercel build would silently call localhost.
+if (process.env.VERCEL && !process.env.NEXT_PUBLIC_API_URL) {
+  throw new Error(
+    "Set NEXT_PUBLIC_API_URL in the Vercel project settings, e.g. https://<your-api>.onrender.com/api/v1",
+  );
+}
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,

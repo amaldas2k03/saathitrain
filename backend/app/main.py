@@ -6,7 +6,7 @@ from app.config import settings
 from app.errors import DomainError, RateLimited
 from app.routers import admin, auth, courses, roleplay, supervisor
 
-app = FastAPI(title="SaathiTrain API", version="0.1.0")
+app = FastAPI(title="EchoCare API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,

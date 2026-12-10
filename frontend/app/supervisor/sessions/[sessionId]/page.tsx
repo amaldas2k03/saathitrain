@@ -35,7 +35,7 @@ function SessionReview() {
     <div className="space-y-6">
       <Link
         href={`/supervisor/trainees/${s.trainee.id}`}
-        className="text-sm text-teal-700 hover:underline"
+        className="text-sm text-accent hover:underline"
       >
         ← {s.trainee.full_name}
       </Link>
@@ -47,7 +47,7 @@ function SessionReview() {
             age: s.persona.age,
           })}
         </h1>
-        <p className="text-sm text-stone-500">
+        <p className="text-sm text-text-muted">
           {t("supervisor.reviewMeta", {
             date: format.dateTime(new Date(s.started_at), { dateStyle: "medium", timeStyle: "short" }),
             language: t(`languages.${s.language}`),
@@ -68,7 +68,7 @@ function SessionReview() {
           {s.evaluation ? (
             <Feedback evaluation={s.evaluation} />
           ) : (
-            <p className="card text-stone-500">{t("supervisor.notEvaluated")}</p>
+            <p className="card text-text-muted">{t("supervisor.notEvaluated")}</p>
           )}
         </div>
       </div>
