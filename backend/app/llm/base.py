@@ -42,7 +42,8 @@ def post_json(
     try:
         res = http.post(url, headers=headers, json=body)
     except httpx.HTTPError as e:
-        raise LLMError(f"network error: {e}") from e
+        # Only the type: httpx messages can quote request headers, i.e. the API key.
+        raise LLMError(f"network error: {type(e).__name__}") from e
     if res.status_code >= 400:
         # Don't echo the body: it can contain request details. Status is enough to debug.
         try:

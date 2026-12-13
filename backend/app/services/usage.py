@@ -60,7 +60,7 @@ def logged_call(
         result = llm.chat(messages, temperature=temperature, json_mode=json_mode)
     except LLMError as e:
         usage.ok = False
-        # Visible in host logs (e.g. Render). The message holds only status/network info, no keys.
+        # Visible in host logs (e.g. Render). post_json keeps keys and bodies out of the message.
         log.warning("%s call to %s/%s failed: %s", purpose, llm.provider, llm.model, e)
         raise
     else:
