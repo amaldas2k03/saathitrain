@@ -1,5 +1,6 @@
 """LLM call wrapper (token/latency logging) and DB-backed sliding-window rate limits."""
 
+import logging
 import time
 from datetime import UTC, datetime, timedelta
 
@@ -9,6 +10,8 @@ from app.errors import RateLimited
 from app.llm.base import ChatMessage, LLMClient, LLMError, LLMResult
 from app.models import LLMUsage
 from app.repositories import roleplay as repo
+
+log = logging.getLogger(__name__)
 
 
 def check_rate_limit(
@@ -55,8 +58,10 @@ def logged_call(
     )
     try:
         result = llm.chat(messages, temperature=temperature, json_mode=json_mode)
-    except LLMError:
+    except LLMError as e:
         usage.ok = False
+        # Visible in host logs (e.g. Render). The message holds only status/network info, no keys.
+        log.warning("%s call to %s/%s failed: %s", purpose, llm.provider, llm.model, e)
         raise
     else:
         usage.model = result.model
