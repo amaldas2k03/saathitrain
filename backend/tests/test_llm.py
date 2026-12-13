@@ -3,6 +3,7 @@ import json
 import httpx
 import pytest
 
+from app.config import Settings
 from app.llm import factory
 from app.llm.base import ChatMessage, LLMError
 from app.llm.gemini import GeminiClient
@@ -91,6 +92,21 @@ def test_network_error_raises_llm_error() -> None:
 
     with pytest.raises(LLMError, match="network"):
         GroqClient("k", "m", _http(boom)).chat(MSGS, temperature=0)
+
+
+def test_network_error_never_quotes_the_key() -> None:
+    def bad_header(_: httpx.Request) -> httpx.Response:
+        raise httpx.LocalProtocolError("Illegal header value b'Bearer gsk_secret\n'")
+
+    with pytest.raises(LLMError) as err:
+        GroqClient("gsk_secret", "m", _http(bad_header)).chat(MSGS, temperature=0)
+    assert "gsk_secret" not in str(err.value)
+
+
+def test_settings_strip_pasted_whitespace() -> None:
+    s = Settings(groq_api_key=" gsk_k\n", database_url="postgresql://u@h/db\n")
+    assert s.groq_api_key == "gsk_k"
+    assert s.database_url == "postgresql+psycopg://u@h/db"
 
 
 def test_factory(monkeypatch) -> None:

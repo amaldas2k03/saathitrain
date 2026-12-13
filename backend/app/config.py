@@ -27,9 +27,16 @@ class Settings(BaseSettings):
     max_turns: int = 40
     max_message_chars: int = 1000
 
+    @field_validator("groq_api_key", "gemini_api_key")
+    @classmethod
+    def _strip_key(cls, key: str) -> str:
+        # Keys pasted into a dashboard often carry a trailing newline, which breaks the header.
+        return key.strip()
+
     @field_validator("database_url")
     @classmethod
     def _use_psycopg(cls, url: str) -> str:
+        url = url.strip()
         # Neon/Supabase/Render hand out postgres:// URLs; SQLAlchemy needs the driver named.
         for prefix in ("postgres://", "postgresql://"):
             if url.startswith(prefix):
